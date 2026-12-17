@@ -10,3 +10,6 @@
   - App Store: notate
   - Everywhere else: echo
   - next steps?
+
+## Ingested 2026-12-17
+- [ ] (Note "Echo") Look at Granola, "the AI notepad for back-to-back meetings". Link only, no comment given. https://www.granola.ai/
