@@ -18,6 +18,26 @@ jobs:
       - run: xcodegen generate
       - run: xcodebuild test -scheme VoxprintTests -destination "platform=macOS" CODE_SIGNING_ALLOWED=NO
 
+  pro:
+    if: github.event_name == 'pull_request'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: The Echo Pro screen on an iPhone
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
+          xcodebuild test -scheme VoxprintUITests -only-testing:VoxprintUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -resultBundlePath pro.xcresult CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
+      - if: always()
+        run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 5

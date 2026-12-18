@@ -39,6 +39,10 @@ struct TranscribeAudioIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        await EchoPro.shared.refresh()
+        guard EchoPro.shared.isPro else {
+            throw NSError(domain: "Echo", code: 2, userInfo: [NSLocalizedDescriptionKey: "Transcribing audio files is part of Echo Pro. Open Echo, then Settings, to try it free."])
+        }
         let ext = audio.filename.split(separator: ".").last.map(String.init) ?? "m4a"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + "." + ext)
         try audio.data.write(to: url)

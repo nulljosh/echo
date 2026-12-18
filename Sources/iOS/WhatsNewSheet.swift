@@ -1,9 +1,10 @@
 import SwiftUI
 
-private let whatsNewVersion = "3.1"
+private let whatsNewVersion = "3.2"
 private let whatsNewBullets = [
-    "Export any transcript as a Word document",
-    "The Echo keyboard: tap to dictate in any app",
+    "Echo is free: record as much as you like, and export it",
+    "Echo Pro adds audio files, Mac meetings, summaries and the large model",
+    "Had Echo before? You keep everything",
 ]
 
 struct WhatsNewSheet: View {

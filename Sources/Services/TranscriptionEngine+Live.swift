@@ -59,7 +59,7 @@ extension TranscriptionEngine {
         recordingStart = Date()
 
         #if os(macOS)
-        let meeting = meetingMode
+        let meeting = meetingMode && EchoPro.shared.isPro
         bufferLock.withLock { mixer = AudioMixer() }
         if meeting {
             Task {

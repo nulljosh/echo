@@ -11,6 +11,8 @@ struct SettingsView: View {
     let resolvedModel: String
     let onReload: () async -> Void
     @ObservedObject var account: Account
+    @ObservedObject var pro: EchoPro
+    @State private var showingPlans = false
     @Environment(\.dismiss) private var dismiss
     @AppStorage("app_theme") private var rawTheme = "system"
 
@@ -32,6 +34,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 AccountSection(account: account)
+                EchoProSection(pro: pro)
 
                 Section {
                     Picker("Appearance", selection: $rawTheme) {
@@ -97,6 +100,7 @@ struct SettingsView: View {
             Section {
                 ForEach(models, id: \.self) { model in
                     Button {
+                        if model.contains("large"), !pro.isPro { showingPlans = true; return }
                         if selectedModel != model {
                             selectedModel = model
                             Task { await onReload() }
@@ -121,6 +125,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Model")
+        .sheet(isPresented: $showingPlans) { EchoProView(pro: pro) }
     }
 
     private func modelLabel(_ model: String) -> String {
@@ -143,7 +148,7 @@ struct SettingsView: View {
         case "openai_whisper-tiny": return "Fastest · built in"
         case "openai_whisper-base": return "Balanced · ~145 MB"
         case "openai_whisper-small_216MB": return "Accurate · built in"
-        case "openai_whisper-large-v3-v20240930_turbo_632MB": return "Most accurate · ~630 MB"
+        case "openai_whisper-large-v3-v20240930_turbo_632MB": return pro.isPro ? "Most accurate · ~630 MB" : "Most accurate · ~630 MB · Echo Pro"
         default: return ""
         }
     }

@@ -18,31 +18,40 @@ Status lives in `asc versions list --app 6782604262`. As of 2026-10-20: iPhone a
 **Category**: Primary Productivity, Secondary Utilities
 
 **Promotional Text** (170 char, editable without resubmit)
-`Transcribe voice and audio files entirely on your iPhone. No account, no cloud, no subscription. One payment, own it forever.`
+`Turn speech into text entirely on your iPhone. No account, no cloud. Recording is free, as much as you like.`
 
 **Keywords** (100 char max, comma-separated, no spaces)
 `transcribe,voice to text,whisper,dictation,audio to text,speech,recorder,offline,private,notes,memo`
 
 **Description**
 ```
-Echo transcribes speech, music, and audio files entirely on your iPhone. No account, no cloud, no subscription. Your audio never leaves the device.
+Echo transcribes speech, music, and audio files entirely on your iPhone. No account and no cloud. Your audio never leaves the device.
 
 Powered by an on-device Whisper model, Echo transcribes live from the microphone or from audio files you import. Whether it's your voice, song lyrics, podcasts, or lectures, everything runs locally, so it works on a plane, in a basement, anywhere, and nothing you say is ever uploaded.
 
-ONE PAYMENT, EVERYTHING INCLUDED
+FREE
 - Unlimited live microphone transcription
-- Unlimited audio file transcription
-- Every language Whisper knows with auto-detect
-- All models (Auto, Tiny, Base, Small, Turbo)
-- Full history, copy, and share
+- Every language Whisper knows, with auto-detect
+- Full history, copy, share and export
+- Dictate in any app with the Echo keyboard
 - Speak back with system voice
+
+ECHO PRO
+- Transcribe audio files
+- Hear both sides of a call on the Mac
+- Clean up and summarize, on devices with Apple Intelligence
+- The large model, the most accurate
 
 WHY ECHO
 - On device. Your voice stays yours.
 - No account, no sign-up, no tracking.
-- No subscription, no recurring charge.
+- Had Echo before it had plans? You keep everything.
 
 Echo is built for people who want their words, music, and audio transcribed without uploading to a server.
+
+Echo Pro is $1.99 a month or $14.99 a year in US dollars, with 3 days free the first time. It renews until you cancel in your Apple account, at least a day before it ends.
+Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy: https://echo.jaybulb.com/privacy.html
 ```
 
 **What's New** (version 1.4.0)
@@ -60,7 +69,7 @@ Fixed a model error that could stop the app from loading. Everything is unlocked
 ```
 Echo transcribes speech entirely on-device using a Whisper model (WhisperKit). No account or login is required and no data leaves the device, so there are no demo credentials needed.
 
-All features are included with the app purchase. No in-app purchases, no paywalls, no paywall screenshots. Everything is unlocked.
+Recording, history and export are free. Echo Pro (Settings, Get Echo Pro) adds audio files, Mac meetings, Clean Up, Summarize and the large model. Customers who had the app before 3.2 keep everything.
 
 Test transcription:
 1. Live microphone transcription: tap record and speak, text appears as you talk.

@@ -4,7 +4,11 @@ How Echo makes money. The company plan is `REVENUE.md` in the Code root; the led
 
 ## Price and rail
 
-Free on the App Store since 2026-12-18 (ASC 6782604262), one download for iPhone and Mac. It was $0.99 upfront before that. Pro with a 3-day trial comes next through `/payment`; there is no in-app purchase in the code yet. Whoever bought Echo before 2026-12-19 keeps everything when Pro ships. The store listing still says Notate until Apple accepts the name Echo. The drafts in `launch/` still say $0.99 once: rewrite them when Pro ships, before posting.
+Free on the App Store since 2026-12-18 (ASC 6782604262; it was $0.99 before), one download for iPhone and Mac. Echo Pro comes in 3.2 at $1.99 a month or $14.99 a year, 3 days free, through the App Store only. Joshua's call for every app, 2026-12-17. Recording, history, copy, share, export and the keyboard are free. Pro is audio files, Mac meetings, Clean Up, Summarize and the large model (`Sources/Services/EchoPro.swift`).
+
+Anyone who got Echo before 3.2 keeps everything, paid or free: the code goes by the version they first got, and 3.1 was offered with everything included. So every free download until 3.2 is live is someone who never needs Pro.
+
+**Release order.** Submit 3.2 with both plans and the new store text. Deploy the site when Apple releases it, since it describes 3.2. The drafts in `launch/` still say $0.99 once: rewrite them before posting.
 
 ## What is actually sold
 
@@ -12,7 +16,7 @@ The app. Transcription runs on the device with Whisper, or with Apple's speech e
 
 ## Who pays and why
 
-Someone who needs a transcriber they can trust with private audio: lawyers, therapists, journalists, anyone under NDA. They pay once because the audio never leaves the device. A cloud transcriber has to charge every month to pay for the compute. Echo does not.
+Someone who needs a transcriber they can trust with private audio: lawyers, therapists, journalists, anyone under NDA. They pay because the audio never leaves the device. A cloud transcriber has to charge every month to pay for the compute. Echo does not.
 
 ## Cost to serve
 
@@ -35,11 +39,11 @@ Give the App Store Connect key the Sales role, so the first sale is a number and
 
 ## Million, billion, trillion
 
-**A million.** Echo is the private transcriber that lawyers and doctors recommend to each other, paid once, with no bot joining the call.
+**A million.** Echo is the private transcriber that lawyers and doctors recommend to each other, with no bot joining the call.
 
 **A billion.** Echo is the default voice-to-text on every Jaybulb device, and a meeting becomes notes without a cloud.
 
-**A trillion.** Echo is the on-device speech layer under every app on the platform, and it still costs a dollar.
+**A trillion.** Echo is the on-device speech layer under every app on the platform.
 
 ## Change it
 

@@ -9,7 +9,7 @@ Renamed Echo → Voxprint 2026-07-29, Voxprint → Notate 2026-09-21, Notate →
 
 ## Money
 
-No Pro, no IAP, no paywall code. Removed in 1.4.0. Free since 2026-12-18 (was $0.99 upfront). Pro comes through `/payment`; people who bought it before 2026-12-19 keep everything. The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
+Free with Echo Pro from 3.2: `Sources/Services/EchoPro.swift` is the one gate, `docs/MONEY.md` has the price and the release order. Ask `EchoPro.shared.allows()` before a Pro feature; never gate recording, history or export. Anyone from before 3.2 keeps everything (`hadEchoBefore`). The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
 
 ## Structure
 
