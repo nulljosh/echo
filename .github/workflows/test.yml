@@ -18,6 +18,27 @@ jobs:
       - run: xcodegen generate
       - run: xcodebuild test -scheme VoxprintTests -destination "platform=macOS" CODE_SIGNING_ALLOWED=NO
 
+  pro:
+    if: github.event_name == 'pull_request'
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Buy Echo Pro, and its screen, on an iPhone
+        run: |
+          # iOS 26.2: from 26.3 to 26.5 the simulator ignores test stores outside Xcode (developer.apple.com/forums/thread/826971)
+          SIM="iPhone 17 Pro Max,OS=26.2"; echo "simulator: $SIM"
+          xcodebuild test -scheme VoxprintUITests -only-testing:VoxprintUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -resultBundlePath pro.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -8
+      - if: always()
+        run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 5

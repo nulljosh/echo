@@ -21,7 +21,7 @@ Say it once. It comes back written down, on your iPhone, Mac or Watch. Nothing l
 - Files, Shortcuts, the Action button and the Watch
 - Mac: Control-Shift-Space in any app to dictate, the text lands on your clipboard
 - Search everything said. Export TXT, Markdown, SRT or Word
-- 99 languages. $1 once, no subscription
+- 99 languages. Free to record. Echo Pro is $1.99 a month or $14.99 a year, 3 days free
 
 ![Architecture](architecture.svg)
 

@@ -8,6 +8,7 @@ struct ContentView: View {
     @StateObject private var engine = TranscriptionEngine()
     @StateObject private var speech = SpeechManager()
     @StateObject private var account = Account()
+    @ObservedObject private var pro = EchoPro.shared
     @State private var showHistory = false
     @State private var showSettings = false
     @State private var showFilePicker = false
@@ -42,15 +43,18 @@ struct ContentView: View {
                     modelState: engine.modelState,
                     resolvedModel: engine.resolvedModel,
                     onReload: { await engine.reloadModel() },
-                    account: account
+                    account: account,
+                    pro: pro
                 )
             }
+            .sheet(isPresented: $pro.showingPlans) { EchoProView(pro: pro) }
             .alert("Echo", isPresented: Binding(get: { engine.notice != nil }, set: { if !$0 { engine.notice = nil } })) {
                 Button("OK") {}
             } message: {
                 Text(engine.notice ?? "")
             }
             .task {
+                if CommandLine.arguments.contains("UITEST_PAYWALL") { pro.showingPlans = true } // the App Review image
                 #if os(iOS)
                 WatchBridge.shared.engine = engine
                 // A dictation the app never finished (it was killed while listening) must not leave the keyboard stuck.
@@ -114,6 +118,7 @@ struct ContentView: View {
 
     private func transcribe(_ url: URL) {
         Task {
+            guard await pro.allows() else { return }
             importing = true
             await engine.transcribeFile(url: url)
             importing = false
@@ -178,7 +183,9 @@ struct ContentView: View {
         HStack(spacing: 20) {
             settingsButton
             // Meeting: also hear the call (what the Mac plays). No bot joins, nothing leaves the Mac.
-            Toggle(isOn: $engine.meetingMode) { Label { Text("Meeting") } icon: { BarIcon("person.2.wave.2") } }
+            Toggle(isOn: Binding(get: { engine.meetingMode && pro.isPro }, set: { on in
+                Task { if on, !(await pro.allows()) { return }; engine.meetingMode = on }
+            })) { Label { Text("Meeting") } icon: { BarIcon("person.2.wave.2") } }
                 .toggleStyle(.button)
                 .disabled(engine.isRecording)
                 .help(engine.meetingMode ? "Meeting on: hears your mic and the call" : "Meeting off: hears your mic only")
@@ -265,9 +272,9 @@ struct ContentView: View {
     private var moreItems: some View {
         let empty = engine.transcribedText.isEmpty
         if Cleanup.isAvailable {
-            Button { Task { await engine.cleanUp() } } label: { Label("Clean Up", systemImage: "wand.and.stars") }
+            Button { Task { if await pro.allows() { await engine.cleanUp() } } } label: { Label("Clean Up", systemImage: "wand.and.stars") }
                 .disabled(empty || busy)
-            Button { Task { await engine.summarize() } } label: { Label("Summarize", systemImage: "list.bullet.rectangle") }
+            Button { Task { if await pro.allows() { await engine.summarize() } } } label: { Label("Summarize", systemImage: "list.bullet.rectangle") }
                 .disabled(empty || busy)
         }
         Button {

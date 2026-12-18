@@ -20,7 +20,7 @@ Blocked on Joshua picking the new name (2026-11-01). Apple refused both "Echo" a
 
 ## v3.1: Word export and the Mac hot key
 
-- Built and tested in the repo (2026-11-15), not on the App Store yet. Echo stays $0.99 with no tiers: a 10 minutes a day free tier plus a Pro subscription was asked for and turned down, because speaker labels, export, custom words and summaries already ship to people who paid.
+- Built and tested in the repo (2026-11-15), not on the App Store yet. Echo Pro replaced the $0.99 price in 3.2 (Joshua, 2026-12-17). People who had paid keep everything.
 - [ ] Press Control-Shift-Space for real in another app: Tink, speak, press again, Pop, paste. The test only sends the Carbon event.
 
 ## Store and account (needs Joshua or Apple)
