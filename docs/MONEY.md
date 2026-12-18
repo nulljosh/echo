@@ -4,7 +4,7 @@ How Echo makes money. The company plan is `REVENUE.md` in the Code root; the led
 
 ## Price and rail
 
-$0.99 upfront on the App Store (ASC 6782604262), one purchase for iPhone and Mac. Apple keeps 15%, so each sale pays about $0.84. There is no unlock, no paywall and no in-app purchase in the code; the unlock was removed in 1.4.0. The store listing still says Notate until Apple accepts the name Echo.
+Free on the App Store since 2026-12-18 (ASC 6782604262), one download for iPhone and Mac. It was $0.99 upfront before that. Pro with a 3-day trial comes next through `/payment`; there is no in-app purchase in the code yet. Whoever bought Echo before 2026-12-19 keeps everything when Pro ships. The store listing still says Notate until Apple accepts the name Echo. The drafts in `launch/` still say $0.99 once: rewrite them when Pro ships, before posting.
 
 ## What is actually sold
 

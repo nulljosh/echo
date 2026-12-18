@@ -9,7 +9,7 @@ Renamed Echo → Voxprint 2026-07-29, Voxprint → Notate 2026-09-21, Notate →
 
 ## Money
 
-No Pro, no IAP, no paywall code. Removed in 1.4.0. The app goes $0.99 upfront, but only flip the price AFTER 1.4.0 is approved: while 1.3.9 (free + $1 Pro) is the live build, a paid download would charge people twice. The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
+No Pro, no IAP, no paywall code. Removed in 1.4.0. Free since 2026-12-18 (was $0.99 upfront). Pro comes through `/payment`; people who bought it before 2026-12-19 keep everything. The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
 
 ## Structure
 
