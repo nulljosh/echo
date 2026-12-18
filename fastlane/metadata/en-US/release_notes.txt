@@ -1,1 +1,5 @@
-Fixed a model error that could stop the app from loading. Everything is unlocked for everyone, no in-app purchases. Every language Whisper knows is now in the picker. Cleaner settings.
+Echo is free. Record as much as you like, keep your history, and export it.
+
+Echo Pro is new: transcribe audio files, hear both sides of a call on the Mac, clean up and summarize, and use the large model. The first 3 days are free.
+
+Had Echo before this version? You keep everything, at no charge.
