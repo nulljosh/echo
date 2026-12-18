@@ -1,0 +1,76 @@
+{
+  "identifier": "ECH0PR00",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22724254",
+      "localizations": [],
+      "name": "Echo Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6849304571",
+          "introductoryOffer": {
+            "internalID": "68493045711",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Audio files, meetings and summaries",
+              "displayName": "Echo Pro Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.echo.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Echo Pro Yearly",
+          "subscriptionGroupID": "22724254",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6849304937",
+          "introductoryOffer": {
+            "internalID": "68493049371",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Audio files, meetings and summaries",
+              "displayName": "Echo Pro Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.nulljosh.echo.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Echo Pro Monthly",
+          "subscriptionGroupID": "22724254",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

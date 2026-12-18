@@ -143,7 +143,10 @@ targets:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - UITests
+      - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Echo.storekit   # the plans PaywallTests buys from
+        buildPhase: resources
     dependencies:
       - target: Voxprint-iOS
     settings:
