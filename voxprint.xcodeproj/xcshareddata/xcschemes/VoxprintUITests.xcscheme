@@ -9,6 +9,20 @@
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "572A58823DA1DCBBB38D9056"
+               BuildableName = "EchoStoreTests.xctest"
+               BlueprintName = "EchoStoreTests"
+               ReferencedContainer = "container:voxprint.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
             buildForRunning = "YES"
             buildForProfiling = "YES"
             buildForArchiving = "YES"
@@ -61,6 +75,17 @@
                BlueprintIdentifier = "49493D04EC624D522DD3630C"
                BuildableName = "VoxprintUITests.xctest"
                BlueprintName = "VoxprintUITests"
+               ReferencedContainer = "container:voxprint.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "572A58823DA1DCBBB38D9056"
+               BuildableName = "EchoStoreTests.xctest"
+               BlueprintName = "EchoStoreTests"
                ReferencedContainer = "container:voxprint.xcodeproj">
             </BuildableReference>
          </TestableReference>

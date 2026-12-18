@@ -53,7 +53,6 @@
 		663B5D509ACC116EFB7AB42D /* AudioCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7422E6C055A2F0E0327F0A62 /* AudioCapture.swift */; };
 		66669373E715CB79F7748CDD /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 332A910F82F4863EBB411432 /* SpeechManager.swift */; };
 		6CAAF1F0A73AE11B62295994 /* DictationBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21754790BAE958E7E032FAB4 /* DictationBridge.swift */; };
-		6DF877883A34F155C9A9BF39 /* Echo.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 2596E2A1F26EEFB2CC531191 /* Echo.storekit */; };
 		71295971CB141A76D36C5EE9 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44C167A820312C688D60BFD /* Intents.swift */; };
 		74218D803503D53F033D9FAC /* WaveformBarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFBFB1197D8075E00C0C78F3 /* WaveformBarsView.swift */; };
 		758ACAE55CD89BE08D7090CA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A93C1BD632A004057A4D13 /* ContentView.swift */; };
@@ -79,10 +78,12 @@
 		B745577C3F5A674412161D99 /* Exporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 534E2DEDC49E843805A98F8E /* Exporter.swift */; };
 		BB6FE98433FB4700C4FF754A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 93FCB8AABA751B85277EF677 /* PrivacyInfo.xcprivacy */; };
 		C35388E2D129552B6A1D30B6 /* Echo.icon in Resources */ = {isa = PBXBuildFile; fileRef = 1E9A03612EC850CCC1802773 /* Echo.icon */; };
+		C40EDA96DA4A0C966CAF405C /* BuyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375E5B020C5A554B6A7A5A41 /* BuyTests.swift */; };
 		C713B135D6AFF41B2D661C36 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 18FC30F7E8146158BCC235D9 /* Assets.xcassets */; };
 		C7C9B70EE44BB98282A378D5 /* EchoPro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC0195922B934E2EA3124E4 /* EchoPro.swift */; };
 		C8BB95B70EE72462C2E20A54 /* TranscriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A25EFE8E023889ABCA07D05 /* TranscriptionView.swift */; };
 		C906841207409BB743BE5FF5 /* ExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C66267EE5092BD3C80889FAA /* ExportTests.swift */; };
+		CB070291917AE445B2B681C4 /* Echo.storekit in Resources */ = {isa = PBXBuildFile; fileRef = D82C62A47107BEEDE5BAAA4E /* Echo.storekit */; };
 		CCBAE84235C620BE056852DD /* SystemAudioCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD20968374CBB741BF7CBFB5 /* SystemAudioCapture.swift */; };
 		CD60842F9E83B5C9C317DA9B /* BenchmarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEE6B12EEAA8D534303AF1D /* BenchmarkTests.swift */; };
 		D5A1E5D77E733B361BDE80E3 /* DictationBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21754790BAE958E7E032FAB4 /* DictationBridge.swift */; };
@@ -119,6 +120,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 693DC92FB583013A4E0C8A35;
 			remoteInfo = EchoWatch;
+		};
+		A407F700809C32DC0E2E6B8E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DE114ED96FEC7AFCBAB95598 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DCFA617113565E7ABE6FB52D;
+			remoteInfo = "Voxprint-iOS";
 		};
 		A6CF831DF77238FE991B99A3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -183,10 +191,10 @@
 		21754790BAE958E7E032FAB4 /* DictationBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationBridge.swift; sourceTree = "<group>"; };
 		248C97534740EDB317B6FB5A /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		254D6B6C032E8A468A84FC40 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
-		2596E2A1F26EEFB2CC531191 /* Echo.storekit */ = {isa = PBXFileReference; path = Echo.storekit; sourceTree = "<group>"; };
 		2979D9C3680EC57594490295 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2FF9D1E91E59C9DCDB46932E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		332A910F82F4863EBB411432 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
+		375E5B020C5A554B6A7A5A41 /* BuyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyTests.swift; sourceTree = "<group>"; };
 		3A6E7245B1913F78E4416A3C /* RecordButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordButton.swift; sourceTree = "<group>"; };
 		3ADD19D60A14980AE0D07824 /* TranscriptionEngine+Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TranscriptionEngine+Models.swift"; sourceTree = "<group>"; };
 		3D317A46657B22D7AE9A9F1D /* AppleSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeech.swift; sourceTree = "<group>"; };
@@ -196,6 +204,7 @@
 		4AF0AA13A088140931D63873 /* AccountTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountTests.swift; sourceTree = "<group>"; };
 		4D6F253829A7D450264E4828 /* VoxprintMacUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoxprintMacUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		534E2DEDC49E843805A98F8E /* Exporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporter.swift; sourceTree = "<group>"; };
+		53A3289127D659EDA08041F8 /* EchoStoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EchoStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5973D2B96D0B869D7CD87E6E /* VoxprintApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoxprintApp.swift; sourceTree = "<group>"; };
 		5D110FCEC12794126D9669CD /* AppleSpeechTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechTests.swift; sourceTree = "<group>"; };
 		5E9DBA19188A5C557A56DF12 /* EchoWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EchoWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -228,6 +237,7 @@
 		C66267EE5092BD3C80889FAA /* ExportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportTests.swift; sourceTree = "<group>"; };
 		D3A99454A3A13FE624630412 /* WhatsNewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewSheet.swift; sourceTree = "<group>"; };
 		D4A1FC4F3A7AEEAFA90BC6AD /* RecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordView.swift; sourceTree = "<group>"; };
+		D82C62A47107BEEDE5BAAA4E /* Echo.storekit */ = {isa = PBXFileReference; path = Echo.storekit; sourceTree = "<group>"; };
 		DC5E88E51568F90D1E5A8CF4 /* VoxprintUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VoxprintUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DCB02CF1E72E12E4E4C9F212 /* Glossary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glossary.swift; sourceTree = "<group>"; };
 		DF5FC2D5F524496EE0AC11DC /* SnapshotHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
@@ -265,6 +275,7 @@
 			isa = PBXGroup;
 			children = (
 				91AE9B3B6B071E567B03BCEE /* EchoKeyboard.appex */,
+				53A3289127D659EDA08041F8 /* EchoStoreTests.xctest */,
 				5E9DBA19188A5C557A56DF12 /* EchoWatch.app */,
 				04AAAEC8C84344FF57966FFE /* Voxprint-iOS.app */,
 				7B90C2CEA29D662F995B97EE /* Voxprint-macOS.app */,
@@ -368,7 +379,6 @@
 		A7522B3576E680E43D787643 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
-				2596E2A1F26EEFB2CC531191 /* Echo.storekit */,
 				479079E1107198D4A3A74B77 /* PaywallTests.swift */,
 				6EB59A0168192E42A1F29EF0 /* PreviewScreenshot.swift */,
 				DF5FC2D5F524496EE0AC11DC /* SnapshotHelper.swift */,
@@ -396,6 +406,7 @@
 				1E9A03612EC850CCC1802773 /* Echo.icon */,
 				D805A21974670E09DB77462E /* Keyboard */,
 				7A12FC2CCEF7B3DC268F0916 /* Sources */,
+				DF2A1961B9E7627A499E9ED8 /* StoreTests */,
 				5B37322E28927AD2315C07E6 /* Tests */,
 				A7522B3576E680E43D787643 /* UITests */,
 				B7351F844B9F1450479F27BF /* UITests-mac */,
@@ -428,6 +439,15 @@
 				75220DADEAFED783B91A5A14 /* KeyboardViewController.swift */,
 			);
 			path = Keyboard;
+			sourceTree = "<group>";
+		};
+		DF2A1961B9E7627A499E9ED8 /* StoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				375E5B020C5A554B6A7A5A41 /* BuyTests.swift */,
+				D82C62A47107BEEDE5BAAA4E /* Echo.storekit */,
+			);
+			path = StoreTests;
 			sourceTree = "<group>";
 		};
 		EB54CA9D4E38FABD051F92FF /* macOS */ = {
@@ -492,7 +512,6 @@
 			buildConfigurationList = 0EFA19BAE21BCE57FAA57409 /* Build configuration list for PBXNativeTarget "VoxprintUITests" */;
 			buildPhases = (
 				37FCABB7B2E14F51E12A2A40 /* Sources */,
-				B32296AFFA63BBD41EC39BCC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -505,6 +524,25 @@
 			productName = VoxprintUITests;
 			productReference = DC5E88E51568F90D1E5A8CF4 /* VoxprintUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		572A58823DA1DCBBB38D9056 /* EchoStoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C5D30012327CDBC98379DAB /* Build configuration list for PBXNativeTarget "EchoStoreTests" */;
+			buildPhases = (
+				7132AC876E4396B460063883 /* Sources */,
+				D302CAAAF5F4CC49317DBE94 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C2D5FDBC448C85A919B7897 /* PBXTargetDependency */,
+			);
+			name = EchoStoreTests;
+			packageProductDependencies = (
+			);
+			productName = EchoStoreTests;
+			productReference = 53A3289127D659EDA08041F8 /* EchoStoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		693DC92FB583013A4E0C8A35 /* EchoWatch */ = {
 			isa = PBXNativeTarget;
@@ -608,6 +646,9 @@
 						DevelopmentTeam = QMM486NPYC;
 						TestTargetID = DCFA617113565E7ABE6FB52D;
 					};
+					572A58823DA1DCBBB38D9056 = {
+						DevelopmentTeam = QMM486NPYC;
+					};
 					693DC92FB583013A4E0C8A35 = {
 						DevelopmentTeam = QMM486NPYC;
 					};
@@ -644,6 +685,7 @@
 				02F067BCC5E8FC1519AA158E /* EchoKeyboard */,
 				693DC92FB583013A4E0C8A35 /* EchoWatch */,
 				D5AE97ED14D1A4811990EAAF /* VoxprintTests */,
+				572A58823DA1DCBBB38D9056 /* EchoStoreTests */,
 				49493D04EC624D522DD3630C /* VoxprintUITests */,
 				05C174F4F7C035326BFB4D1D /* VoxprintMacUITests */,
 			);
@@ -673,11 +715,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B32296AFFA63BBD41EC39BCC /* Resources */ = {
+		D302CAAAF5F4CC49317DBE94 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6DF877883A34F155C9A9BF39 /* Echo.storekit in Resources */,
+				CB070291917AE445B2B681C4 /* Echo.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -849,6 +891,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7132AC876E4396B460063883 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C40EDA96DA4A0C966CAF405C /* BuyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8272DD431F5C3D455902D789 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -871,6 +921,11 @@
 			isa = PBXTargetDependency;
 			target = 02F067BCC5E8FC1519AA158E /* EchoKeyboard */;
 			targetProxy = D66D40ED888A756071FE5BB0 /* PBXContainerItemProxy */;
+		};
+		5C2D5FDBC448C85A919B7897 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DCFA617113565E7ABE6FB52D /* Voxprint-iOS */;
+			targetProxy = A407F700809C32DC0E2E6B8E /* PBXContainerItemProxy */;
 		};
 		7A007627B06A74B2378A5C55 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -895,6 +950,40 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		07FFD08FD35026AC75D40687 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.echo.storetests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Echo.app/Echo";
+			};
+			name = Release;
+		};
+		1B5A974D00307A2F8C5AE24B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nulljosh.echo.storetests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Echo.app/Echo";
+			};
+			name = Debug;
+		};
 		22C525FC2679C13A45401865 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1311,6 +1400,15 @@
 			buildConfigurations = (
 				9B216904E7601AA9FE2A7520 /* Debug */,
 				918313BA0C4E120DE6F30749 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3C5D30012327CDBC98379DAB /* Build configuration list for PBXNativeTarget "EchoStoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B5A974D00307A2F8C5AE24B /* Debug */,
+				07FFD08FD35026AC75D40687 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

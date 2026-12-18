@@ -112,11 +112,11 @@ struct EchoProSection: View {
             } else {
                 Button("Get Echo Pro") { showingPlans = true }
                     .accessibilityIdentifier("get-pro")
+                    .sheet(isPresented: $showingPlans) { EchoProView(pro: pro) }   // on the button: on the Section it closes itself
             }
         } footer: {
             Text(pro.isEarly ? "You had Echo before it had plans, so you keep everything."
                  : "Audio files, Mac meetings, summaries and the large model. Recording, history and export are free.")
         }
-        .sheet(isPresented: $showingPlans) { EchoProView(pro: pro) }
     }
 }

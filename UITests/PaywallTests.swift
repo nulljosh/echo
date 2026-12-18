@@ -1,50 +1,33 @@
-import StoreKitTest
 import XCTest
 
-/// Buys Echo Pro in the real app from Apple's local test store: no card, no Apple ID, nothing charged.
-/// The plans come from Echo.storekit, so keep its price and trial the same as App Store Connect.
+/// The Echo Pro screen with the plans Apple serves. Buying is tested in StoreTests.
 @MainActor
 final class PaywallTests: XCTestCase {
-    private var store: SKTestSession!
     private let app = XCUIApplication()
 
-    override func setUp() async throws {
-        continueAfterFailure = false
-        store = try SKTestSession(configurationFileNamed: "Echo")
-        store.resetToDefaultState()
-        store.clearTransactions()
-        store.disableDialogs = true
-    }
+    override func setUp() async throws { continueAfterFailure = false }
 
-    /// The picture is also the App Review image.
-    func testPaywallShowsPlansTrialAndRestore() {
+    /// The picture is also the App Review image: look at it first. Apple can take a day to show a new trial, so
+    /// StoreTests checks the three days, not this.
+    func testPaywallShowsPlansAndRestore() {
         open("UITEST_PAYWALL")
         let screen = waitFor("14.99")
         sleep(4)   // the plans fade in
         picture("paywall")
-        for (what, pattern) in [("yearly price", "14\\.99"), ("title", "Echo Pro"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
+        for (what, pattern) in [("yearly price", "14\\.99"), ("title", "Echo Pro"), ("monthly price", "[^0-9]1\\.99"), ("restore", "restore")] {
             XCTAssertNotNil(screen.range(of: pattern, options: [.regularExpression, .caseInsensitive]), "\(what) missing from: \(screen)")
         }
     }
 
-    /// Locked, buy, unlocked, still unlocked after a restart, locked again once the plan runs out.
-    func testBuyUnlocksAndExpiryLocks() throws {
+    /// The plans once closed themselves a second after opening.
+    func testPlansOpenFromSettingsAndStayOpen() {
         openSettings()
         waitFor("Get Echo Pro")
         app.buttons["get-pro"].tap()
-        waitFor("Try It Free")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Try It Free'")).firstMatch.tap()
-        waitFor("You have Echo Pro")
-        picture("bought")
-        XCTAssertEqual(store.allTransactions().map(\.productIdentifier), ["com.nulljosh.echo.pro.yearly"])
-
-        openSettings()
-        waitFor("You have Echo Pro")
-
-        try store.expireSubscription(productIdentifier: "com.nulljosh.echo.pro.yearly")
-        openSettings()
-        waitFor("Get Echo Pro")
-        picture("expired")
+        waitFor("14.99")
+        sleep(5)
+        waitFor("14.99")
+        picture("from settings")
     }
 
     private func open(_ argument: String) {
