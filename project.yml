@@ -139,28 +139,14 @@ targets:
       base:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Echo.app/Contents/MacOS/Echo"
         BUNDLE_LOADER: "$(TEST_HOST)"
-  EchoStoreTests:   # runs inside the iPhone app
-    type: bundle.unit-test
-    platform: iOS
-    sources:
-      - path: StoreTests
-        excludes: ["*.storekit"]
-      - path: StoreTests/Echo.storekit
-        buildPhase: resources
-    dependencies:
-      - target: Voxprint-iOS
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.echo.storetests
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Echo.app/Echo"
-        BUNDLE_LOADER: "$(TEST_HOST)"
-        GENERATE_INFOPLIST_FILE: YES
-
   VoxprintUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - UITests
+      - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Echo.storekit
+        buildPhase: resources
     dependencies:
       - target: Voxprint-iOS
     settings:
@@ -213,7 +199,6 @@ schemes:
       targets:
         Voxprint-iOS: all
         VoxprintUITests: all
-        EchoStoreTests: [test]
     test:
       # Screenshot runs are headless: attaching LLDB makes the app launch with
       # wait_for_debugger, and a broken debugger version store then denies the
@@ -221,7 +206,6 @@ schemes:
       debugEnabled: false
       targets:
         - VoxprintUITests
-        - EchoStoreTests
     shared: true
   VoxprintMacUITests:
     build:

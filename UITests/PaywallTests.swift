@@ -1,46 +1,65 @@
+import StoreKitTest
 import XCTest
 
-/// The Echo Pro screen with the plans Apple serves. Buying is tested in StoreTests.
+/// Buys Pro in the real app from Apple's local test store: no card, no Apple ID, nothing charged.
+/// The plans come from the .storekit file, so keep its price and trial the same as App Store Connect.
+/// Needs a signed build (CODE_SIGN_IDENTITY=-) on iOS 26.2: from 26.3 to 26.5 the simulator ignores test stores outside Xcode.
 @MainActor
 final class PaywallTests: XCTestCase {
+    // The app's own words and the way to its Get Pro button. The rest is the same in every app.
+    private let proName = "Echo Pro", plans = "Echo", yearly = "com.nulljosh.echo.pro.yearly"
+
+    /// A fresh launch, on the screen with the Get Pro button.
+    private func openPro() { openSettings() }
+
+    private var store: SKTestSession!
     private let app = XCUIApplication()
 
-    override func setUp() async throws { continueAfterFailure = false }
+    override func setUp() async throws {
+        continueAfterFailure = false
+        store = try SKTestSession(configurationFileNamed: plans)
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
+    }
 
-    /// The picture is also the App Review image: look at it first. Apple can take a day to show a new trial, so
-    /// StoreTests checks the three days, not this.
-    func testPaywallShowsPlansAndRestore() {
-        open("UITEST_PAYWALL")
+    /// Locked, plans, buy, unlocked, still unlocked after a restart, locked again once the plan runs out.
+    /// The "paywall" picture is also the App Review image.
+    func testBuyUnlocksAndExpiryLocks() throws {
+        openPro()
+        waitFor("Get \(proName)")
+        app.buttons["get-pro"].firstMatch.tap()
         let screen = waitFor("14.99")
-        sleep(4)   // the plans fade in
+        sleep(5)   // the plans fade in, and a sheet in the wrong place closes itself
         picture("paywall")
-        for (what, pattern) in [("yearly price", "14\\.99"), ("title", "Echo Pro"), ("monthly price", "[^0-9]1\\.99"), ("restore", "restore")] {
+        for (what, pattern) in [("title", proName), ("yearly price", "14\\.99"), ("monthly price", "[^0-9]1\\.99"), ("3-day trial", "(3|three)[ -]?days?"), ("restore", "restore")] {
             XCTAssertNotNil(screen.range(of: pattern, options: [.regularExpression, .caseInsensitive]), "\(what) missing from: \(screen)")
         }
-    }
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Try It Free'")).firstMatch.tap()
+        waitFor("You have \(proName)")
+        picture("bought")
+        XCTAssertEqual(store.allTransactions().map(\.productIdentifier), [yearly])
 
-    /// The plans once closed themselves a second after opening.
-    func testPlansOpenFromSettingsAndStayOpen() {
-        openSettings()
-        waitFor("Get Echo Pro")
-        app.buttons["get-pro"].tap()
-        waitFor("14.99")
-        sleep(5)
-        waitFor("14.99")
-        picture("from settings")
-    }
+        openPro()
+        waitFor("You have \(proName)")
 
-    private func open(_ argument: String) {
-        app.terminate()
-        app.launchArguments = [argument]
-        app.launch()
+        try store.expireSubscription(productIdentifier: yearly)
+        openPro()
+        waitFor("Get \(proName)")
+        picture("expired")
     }
 
     private func openSettings() {
-        open("UITEST_FINISHED")
+        launch(["UITEST_FINISHED"])
         let settings = app.buttons["settings-button"]
         XCTAssertTrue(settings.waitForExistence(timeout: 60), "no Settings button")
         settings.tap()
+    }
+
+    private func launch(_ arguments: [String]) {
+        app.terminate()
+        app.launchArguments = arguments
+        app.launch()
     }
 
     /// One whole snapshot every few seconds: a live query times out on a slow CI simulator.
