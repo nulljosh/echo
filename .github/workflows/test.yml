@@ -28,7 +28,7 @@ jobs:
       - name: Buy Echo Pro, and its screen, on an iPhone
         run: |
           SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
-          xcodebuild test -scheme VoxprintUITests -only-testing:EchoStoreTests -only-testing:VoxprintUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -resultBundlePath pro.xcresult CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcodebuild test -scheme VoxprintUITests -only-testing:EchoStoreTests -only-testing:VoxprintUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -resultBundlePath pro.xcresult CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -8
       - if: always()
         run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
