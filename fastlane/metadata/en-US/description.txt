@@ -1,4 +1,4 @@
-Echo transcribes speech, music, and audio files entirely on your iPhone. No account and no cloud. Your audio never leaves the device.
+Echo transcribes speech, music, and audio files entirely on your iPhone, iPad and Mac. No account needed and no cloud. Your audio never leaves the device.
 
 Powered by an on-device Whisper model, Echo transcribes live from the microphone or from audio files you import. Whether it's your voice, song lyrics, podcasts, or lectures, everything runs locally, so it works on a plane, in a basement, anywhere, and nothing you say is ever uploaded.
 
@@ -17,7 +17,7 @@ ECHO PRO
 
 WHY ECHO
 - On device. Your voice stays yours.
-- No account, no sign-up, no tracking.
+- No account needed, no tracking.
 - Had Echo before it had plans? You keep everything.
 
 Echo is built for people who want their words, music, and audio transcribed without uploading to a server.
