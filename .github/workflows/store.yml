@@ -1,0 +1,49 @@
+# The apps as the App Store wants them, built with the newest Xcode and not signed (artifact "store").
+# The certificates stay off GitHub: store-sign.py (dotfiles, payment skill) signs them on Joshua's Mac.
+# Run by hand, or push to the branch "store". Copied from the payment skill: change only the env lines.
+name: store
+on:
+  workflow_dispatch:
+  push:
+    branches: [store]
+permissions:
+  contents: read
+env:
+  IOS: ".|Voxprint-iOS"   # folder|scheme, or empty
+  MAC: ".|Voxprint-macOS"
+  BEFORE: ""   # a command to run in each folder after xcodegen, or empty
+jobs:
+  store:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen
+      - name: Archive
+        run: |
+          X=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1); echo "$X"; export DEVELOPER_DIR=$X
+          OUT=$PWD/out; mkdir -p "$OUT"
+          build() {   # iOS|macOS folder|scheme
+            [ -n "$2" ] || return 0
+            cd "$GITHUB_WORKSPACE/${2%%|*}"; scheme=${2#*|}; A=$RUNNER_TEMP/$1.xcarchive
+            [ ! -f project.yml ] || xcodegen --quiet
+            [ -z "$BEFORE" ] || eval "$BEFORE"
+            xcodebuild archive -quiet -scheme "$scheme" -configuration Release -destination "generic/platform=$1" -archivePath "$A" -skipMacroValidation -skipPackagePluginValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/$1.log" 2>&1 || { grep -E 'error:' "$RUNNER_TEMP/$1.log" | sort -u | head -30; tail -5 "$RUNNER_TEMP/$1.log"; exit 1; }
+            mkdir -p "$RUNNER_TEMP/$1"; ditto "$A/Products/Applications" "$RUNNER_TEMP/$1/Payload"
+            for extra in WatchKitSupport2 SwiftSupport; do [ ! -d "$A/$extra" ] || ditto "$A/$extra" "$RUNNER_TEMP/$1/$extra"; done
+            ditto -c -k "$RUNNER_TEMP/$1" "$OUT/$1.zip"
+            # What each part asks for when it is signed
+            for p in *.xcodeproj; do xcodebuild -project "$p" -alltargets -configuration Release -showBuildSettings -json 2>/dev/null > "$RUNNER_TEMP/s.json"; python3 - "$RUNNER_TEMP/s.json" "$OUT/ent" <<'PY'
+          import json, os, plistlib, sys
+          raw = open(sys.argv[1]).read(); os.makedirs(sys.argv[2], exist_ok=True)
+          for t in json.loads(raw[raw.index("["):]):
+              s = t["buildSettings"]; f, i = s.get("CODE_SIGN_ENTITLEMENTS"), s.get("PRODUCT_BUNDLE_IDENTIFIER")
+              if i:
+                  e = plistlib.load(open(os.path.join(s["SRCROOT"], f), "rb")) if f else {}
+                  plistlib.dump(e, open(os.path.join(sys.argv[2], f"{i}.{'MAC' if s.get('PLATFORM_NAME') == 'macosx' else 'IOS'}.plist"), "wb"))
+          PY
+            done
+          }
+          build iOS "$IOS"; build macOS "$MAC"; ls -laR "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: store, path: out }
