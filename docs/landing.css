@@ -1,13 +1,12 @@
 /* Echo landing, cut from the same cloth as Hermes: a paper page in a thin blue frame, giant thin caps, tiny caps labels,
-   square buttons, and one full-bleed blue band where old paintings of Echo sit in 1-bit ordered dither.
+   square buttons, and one full-bleed blue band that holds the app screens.
    Every colour, the type and the radii come from tokens.css. */
 :root {
   /* film grain: white fractal noise over every blue surface */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* 1-bit art: each image is an ordered-dither mask (art/*.png, from public domain paintings), tinted with --band-art */
+/* Blue boxes with film grain that hold the app screens */
 .art { position: relative; overflow: hidden; background: var(--grain), var(--band); }
-.art::before { content: ""; position: absolute; inset: 0; background: var(--band-art); -webkit-mask: var(--img) center / cover no-repeat; mask: var(--img) center / cover no-repeat; image-rendering: pixelated; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font); font-size: var(--size-body); line-height: 24px; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
@@ -54,8 +53,7 @@ a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 .band { margin: 0 clamp(0px, 3vw, 44px); background: var(--grain), var(--band); color: #fff; overflow: hidden; }
 .band .label { color: var(--band-sub); }
 .band-head { text-align: center; }
-.band-art { aspect-ratio: 19 / 10; max-height: 86vh; width: 100%; background: none; }
-.band-copy { position: relative; margin-top: -10vw; padding: 0 var(--sp-5) var(--sp-9); }
+.band-copy { position: relative; padding: var(--sp-9) var(--sp-5); }
 .band-copy h2 { font-size: clamp(56px, 9.5vw, 160px); text-shadow: 0 0 48px var(--band); }
 .band-copy p:last-child { margin: var(--sp-6) auto 0; max-width: 480px; color: var(--band-sub); }
 .frows { border-top: 1px solid var(--band-line); }
@@ -75,7 +73,7 @@ a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 
 .sec { padding: var(--sp-9) 0; }
 .body { color: var(--sub); margin: var(--sp-5) auto 0; max-width: 560px; }
-/* three ways to get it, each card with its own painting */
+/* three ways to get it, each card with its own screen */
 .prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); margin-top: var(--sp-8); text-align: left; }
 .prod { display: grid; align-content: start; gap: var(--sp-2); }
 .prod-art { margin: 0 0 var(--sp-3); aspect-ratio: 3 / 2; }
@@ -120,7 +118,6 @@ a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
   .frow { grid-template-columns: 1fr; }
   .frow:nth-child(even) .art { order: 0; }
   .frow > div:not(.art) { padding: var(--sp-6) var(--sp-5) var(--sp-7); }
-  .band-copy { margin-top: -14vw; }
   .cells { grid-template-columns: 1fr 1fr; }
   .cell, .cell:nth-child(3n), .cell:nth-last-child(-n+3) { border-right: 1px solid var(--band-line); border-bottom: 1px solid var(--band-line); }
   .cell:nth-child(2n) { border-right: 0; }
@@ -133,3 +130,19 @@ a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
   .cell:nth-last-child(2) { border-bottom: 1px solid var(--band-line); }
 }
 .band-copy .label { color: #fff; text-shadow: 0 0 12px var(--band), 0 0 24px var(--band), 0 0 40px var(--band); }
+
+/* App screens in the art boxes: a phone rising from the bottom edge (or a wide window), under fine scan lines, with a
+   slow bright line passing over it like a scanner. */
+.screen::before { content: none; }
+.screen img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: 46%; height: 91%; object-fit: cover; object-position: top; border: solid #0b0b0d; border-width: 5px 5px 0; border-radius: 26px 26px 0 0; box-shadow: 0 24px 64px rgba(0, 0, 0, .35); }
+.screen.wide img { width: 86%; height: 84%; border-width: 1px 1px 0; border-color: rgba(255, 255, 255, .18); border-radius: 12px 12px 0 0; }
+.screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--band-art) 45%, transparent) 85%, color-mix(in srgb, #fff 55%, transparent)) 0 -60% / 100% 26% no-repeat, repeating-linear-gradient(to bottom, color-mix(in srgb, var(--band) 9%, transparent) 0 1px, transparent 1px 3px); animation: scan 7s linear infinite; }
+.prod-art.screen img { border-radius: 16px 16px 0 0; border-width: 4px 4px 0; }
+.prod-art.screen.wide img { border-radius: 8px 8px 0 0; border-width: 1px 1px 0; }
+@keyframes scan { 70%, 100% { background-position: 0 170%, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .screen::after, .word-canvas { animation: none; } }
+/* The strip is one full set of glyphs wider than the view, so sliding it by exactly one set loops without a seam. */
+.word-canvas { position: absolute; left: 0; top: 0; height: 100%; display: none; animation: band-slide 60s linear infinite; }
+@keyframes band-slide { to { transform: translate3d(var(--band-set, 0), 0, 0); } }
+.word-band.live .word-canvas { display: block; }
+@media (prefers-reduced-motion: reduce) { .word-canvas { animation: none; } }
