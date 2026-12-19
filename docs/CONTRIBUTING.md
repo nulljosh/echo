@@ -22,4 +22,4 @@ Open an issue with the smallest steps that show it.
 
 ## Security
 
-Found something exploitable? Email trommatic@icloud.com instead of opening an issue. You will hear back within a week. This is a solo project, so there is no bounty. Supported: the version on the App Store and the tip of `main`.
+Found something exploitable? Email info@jaybulb.com instead of opening an issue. You will hear back within a week. This is a solo project, so there is no bounty. Supported: the version on the App Store and the tip of `main`.
