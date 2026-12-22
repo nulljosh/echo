@@ -171,7 +171,7 @@ struct ContentView: View {
         } detail: {
             transcript
                 .safeAreaInset(edge: .bottom) { recordButton.padding(.vertical, 12) }
-                .safeAreaInset(edge: .bottom, spacing: 0) { macBar }
+                .nativeBottomBar { macBar }
                 .overlay {
                     if isDropTargeted {
                         RoundedRectangle(cornerRadius: 20).stroke(Color.accentColor, lineWidth: 2).padding(8)
@@ -184,7 +184,7 @@ struct ContentView: View {
 
     /// The Mac's bottom bar: Settings and Meeting on the left, Share and More on the right. Record sits in the page above it.
     private var macBar: some View {
-        // One connected capsule, like the iPhone's bottom bar.
+        // Apple's native bottom bar (nativeBottomBar), like the iPhone's .bottomBar toolbar.
         HStack(spacing: 20) {
             settingsButton
             // Meeting: also hear the call (what the Mac plays). No bot joins, nothing leaves the Mac.
@@ -205,8 +205,6 @@ struct ContentView: View {
         .controlSize(.large)
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .glassCapsule()
-        .padding(.bottom, 12)
     }
     #endif
 
