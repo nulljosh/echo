@@ -60,7 +60,12 @@ struct ContentView: View {
                 // A dictation the app never finished (it was killed while listening) must not leave the keyboard stuck.
                 if !engine.isRecording { DictationBridge.state = .idle }
                 #endif
-                if IntentInbox.takePendingStart() { engine.startRecording() } // launched by Shortcuts or the Action button
+                if IntentInbox.takePendingStart() { // launched by Shortcuts, the Action button or the Mac hot key
+                    engine.startRecording()
+                    #if os(macOS)
+                    if engine.isRecording { NSSound(named: "Tink")?.play() } // the hot key with no window open lands here
+                    #endif
+                }
                 await engine.loadModel()
                 if CommandLine.arguments.contains("-ECHO_DEMO"), // promo footage, see TranscriptionEngine.runDemo
                    let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
