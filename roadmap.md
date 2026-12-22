@@ -13,3 +13,7 @@
 
 ## Ingested 2026-12-17
 - [ ] (Note "Echo") Look at Granola, "the AI notepad for back-to-back meetings". Link only, no comment given. https://www.granola.ai/
+
+## Ingested 2026-12-22
+- [ ] (Note "Echo/notate?") Nav bar needs more native integration. Better UI.
+- [ ] (Note "Notate") Icon bump.
