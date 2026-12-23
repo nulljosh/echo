@@ -1,0 +1,26 @@
+Echo turns speech, meetings and audio files into text, entirely on your Mac. No account needed and no cloud. Your audio never leaves the device.
+
+The speech models run on the Mac itself. Whisper is built in, and Apple's own speech model is used where macOS has it. It works on a plane, in a basement, anywhere, and nothing you say is ever uploaded.
+
+FREE
+- Unlimited live microphone transcription
+- With Echo running, press Control-Shift-Space in any app to dictate, and again to put the text on your clipboard
+- Every language Whisper knows, with auto-detect
+- Full history, copy, share, and export to text, Markdown, Word and subtitles
+- Custom words, so Echo spells names and jargon your way
+- Read aloud with a system voice
+
+ECHO PRO
+- Meetings: hear your microphone and the call, with lines marked You or Them. No bot joins.
+- Transcribe audio files
+- Clean up and summarize, on Macs with Apple Intelligence
+- The large model, the most accurate
+
+WHY ECHO
+- On device. Your voice stays yours.
+- No account needed, no tracking.
+- Had Echo before it had plans? You keep everything.
+
+Echo Pro is a monthly or yearly subscription, with a free trial the first time. The price in your currency is shown before you subscribe. It renews until you cancel in your Apple account, at least a day before it ends.
+Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy: https://echo.jaybulb.com/privacy.html

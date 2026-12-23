@@ -1,0 +1,1 @@
+transcription,voice,whisper,dictation,audio,recorder,offline,private,notes,memo,meeting,lecture,srt
