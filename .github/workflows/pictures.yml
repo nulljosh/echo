@@ -1,0 +1,60 @@
+# Real App Store pictures of the code on this branch: iPhone, iPad and Mac, taken from the running app.
+# Run by hand, or push to a branch named store-pictures-*. Results: artifacts "pictures-ios" and "pictures-mac".
+name: pictures
+on:
+  workflow_dispatch:
+  push:
+    branches: ["store-pictures-*"]
+permissions:
+  contents: read
+concurrency:
+  group: pictures-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - name: iPhone and iPad
+        run: |
+          SHOTS=~/Library/Caches/tools.fastlane/screenshots; mkdir -p "$SHOTS"   # where SnapshotHelper writes; it never makes the folder
+          for d in "iPhone 17 Pro Max" "iPad Pro 13-inch (M5)"; do
+            id=$(xcrun simctl list devices available "iOS 26.5" | grep -F "$d (" | head -1 | grep -oE '[0-9A-F-]{36}'); echo "$d $id"
+            xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            xcodebuild test -scheme VoxprintUITests -only-testing:VoxprintUITests/PreviewScreenshot -destination "id=$id" -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+            xcrun simctl shutdown "$id"
+          done
+          ls -la "$SHOTS"; cp -R "$SHOTS" shots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: pictures-ios, path: shots, if-no-files-found: ignore }
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - name: A sharp screen, if the runner has one
+        run: |
+          cat > "$RUNNER_TEMP/sharp.swift" <<'SWIFT'
+          import CoreGraphics
+          let screen = CGMainDisplayID()
+          let modes = CGDisplayCopyAllDisplayModes(screen, [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary) as! [CGDisplayMode]
+          for m in modes { print(m.width, m.height, "pixels", m.pixelWidth, m.pixelHeight) }
+          if let best = modes.filter({ $0.pixelWidth == 2 * $0.width && $0.width >= 1200 }).min(by: { $0.width < $1.width }) {
+              print("using", best.width, best.height, CGDisplaySetDisplayMode(screen, best, nil).rawValue)
+          } else { print("no sharp mode") }
+          SWIFT
+          swift "$RUNNER_TEMP/sharp.swift" || true
+      - name: Mac
+        run: |
+          xcodebuild test -scheme VoxprintMacUITests -destination 'platform=macOS' -resultBundlePath mac.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 900 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | cut -c1-1500 | head -30; tail -20 build.log | cut -c1-500; echo failed > bad; }
+          grep -E "^PICTURE|^PLANS|Test Case.*(passed|failed)" build.log | cut -c1-3000 || true
+          xcrun xcresulttool export attachments --path mac.xcresult --output-path shots
+          [ ! -f bad ]
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: pictures-mac, path: shots, if-no-files-found: ignore }

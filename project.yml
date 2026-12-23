@@ -159,6 +159,8 @@ targets:
     platform: macOS
     sources:
       - UITests-mac
+      - path: UITests/Echo.storekit
+        buildPhase: resources
     dependencies:
       - target: Voxprint-macOS
     settings:

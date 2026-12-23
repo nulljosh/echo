@@ -26,7 +26,7 @@ final class PreviewScreenshot: XCTestCase {
         let historyButton = app.buttons["history-button"]
         // A silent `if waitForExistence` skip here once left a stale, pre-rename
         // 2-history.png in place while the run still exited 0. Fail loudly instead.
-        XCTAssertTrue(historyButton.waitForExistence(timeout: 5), "history-button never appeared - 2-history would have been skipped")
+        XCTAssertTrue(historyButton.waitForExistence(timeout: 60), "history-button never appeared - 2-history would have been skipped")
         historyButton.tap()
         sleep(2)
         snapshot("2-history")
@@ -40,12 +40,12 @@ final class PreviewScreenshot: XCTestCase {
         app = launch(extraArgs: ["UITEST_FINISHED"])
         sleep(3)
         let settingsButton = app.buttons["settings-button"]
-        XCTAssertTrue(settingsButton.waitForExistence(timeout: 5), "settings-button never appeared - 4-settings would have been skipped")
+        XCTAssertTrue(settingsButton.waitForExistence(timeout: 60), "settings-button never appeared - 4-settings would have been skipped")
         settingsButton.tap()
         sleep(2)
         snapshot("4-settings")
         let signIn = app.buttons["account-sign-in"]
-        if signIn.waitForExistence(timeout: 5) {
+        if signIn.waitForExistence(timeout: 20) {
             signIn.tap()
             sleep(2)
             snapshot("6-account") // QA only, not in the App Store set
