@@ -9,13 +9,13 @@ on:
 permissions:
   contents: read
 env:
-  IOS: ".|Voxprint-iOS"   # folder|scheme, or empty
-  MAC: ".|Voxprint-macOS"
+  IOS: ""   # folder|scheme, or empty
+  MAC: ""
   BEFORE: ""   # a command to run in each folder after xcodegen, or empty
 jobs:
   store:
-    runs-on: macos-26
-    timeout-minutes: 45
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: brew install --quiet xcodegen
@@ -47,3 +47,13 @@ jobs:
           build iOS "$IOS"; build macOS "$MAC"; ls -laR "$OUT"
       - uses: actions/upload-artifact@v4
         with: { name: store, path: out }
+      # Real pictures of the same code, for the store page (artifact "store-shots"). They never hold up the build above.
+      - name: Pictures
+        if: always()
+        continue-on-error: true
+        run: |
+          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1)
+          bash .github/shots.sh '.' 'Voxprint-iOS' 'com.nulljosh.echo' .github/shots.txt "$PWD/pictures"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: store-shots, path: pictures, if-no-files-found: ignore }
