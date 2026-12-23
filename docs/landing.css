@@ -141,8 +141,19 @@ a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 .prod-art.screen.wide img { border-radius: 8px 8px 0 0; border-width: 1px 1px 0; }
 @keyframes scan { 70%, 100% { background-position: 0 170%, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .screen::after, .word-canvas { animation: none; } }
+.word-band { position: relative; overflow: hidden; width: 100%; height: clamp(120px, 16vw, 220px); margin: var(--sp-6) 0 0; color: var(--accent); }
 /* The strip is one full set of glyphs wider than the view, so sliding it by exactly one set loops without a seam. */
 .word-canvas { position: absolute; left: 0; top: 0; height: 100%; display: none; animation: band-slide 60s linear infinite; }
 @keyframes band-slide { to { transform: translate3d(var(--band-set, 0), 0, 0); } }
 .word-band.live .word-canvas { display: block; }
 @media (prefers-reduced-motion: reduce) { .word-canvas { animation: none; } }
+
+/* The list of guides: on the front page and at the foot of each guide */
+.guides { max-width: 760px; margin: 0 auto; padding: 0 var(--sp-5); }
+.guides a { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--line); text-decoration: none; }
+.guides a:last-child { border-bottom: 1px solid var(--line); }
+.guides b { font-family: var(--display); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+.guides span { grid-column: 1; color: var(--sub); font-size: 15px; line-height: 22px; }
+.guides a::after { content: "\2192"; grid-column: 2; grid-row: 1; color: var(--accent); font-size: 20px; }
+.guides a:hover b { color: var(--accent); }
+.guides-title { max-width: 760px; margin: 0 auto var(--sp-5); padding: 0 var(--sp-5); font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; line-height: 1.1; }

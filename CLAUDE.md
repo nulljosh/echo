@@ -78,6 +78,8 @@ Ship gotchas, all seen for real:
 npx wrangler pages deploy docs/ --project-name=voxprint --branch=main
 ```
 
+**Guide pages** (`/transcribe-audio`, `/voice-memo-to-text`, `/audio-to-srt`, `/meeting-transcript-without-a-bot`): one search question each, with a transcriber that really runs in the browser (`docs/transcribe.js`). Never use the iMac to run the model: `node web/e2e.mjs --pages` skips it, CI runs it. The engine and model versions are pinned in `transcribe-worker.js`, `transcribe.js` and `docs/_headers`; change all three together. A new page goes in `sitemap.xml`, the front page list and `web/e2e.mjs`.
+
 ## Notes
 
 - `NSLock` guards `audioBuffer` (tap thread vs @MainActor)

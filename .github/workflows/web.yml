@@ -1,0 +1,31 @@
+# The website: the guide pages, and the transcriber in them writing down real recordings in real Chrome.
+name: Web
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'web/**', .github/workflows/web.yml]
+  pull_request:
+    paths: ['docs/**', 'web/**', .github/workflows/web.yml]
+permissions:
+  contents: read
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test web/transcript.test.mjs
+      - run: npm install --no-save --no-package-lock --silent playwright@1.57.0 wrangler@4.176.0
+      - name: Pages and transcriber
+        run: |
+          npx wrangler pages dev docs --port 8799 --compatibility-date 2026-01-01 > wrangler.log 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null localhost:8799/ && break; sleep 1; done
+          node web/e2e.mjs || { tail -30 wrangler.log; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: web-shots, path: web/shots }

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Echo: On-Device Transcription</title>
-    <meta name="description" content="Transcribe speech, music, and audio files entirely on-device. No account and no cloud.">
+    <title>Echo on the web: record or transcribe a file</title>
+    <meta name="description" content="Record and watch the words appear, or drop in an audio or video file and get it written down in your browser. No account.">
     <meta property="og:title" content="Echo: On-Device Transcription">
     <meta property="og:description" content="Voice to text, nothing leaves your device.">
+    <link rel="canonical" href="https://echo.jaybulb.com/app">
     <link rel="stylesheet" href="styles.css">
     <style>.embed .navbar{display:none}.embed .main-content{padding-top:0}</style>
     <script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
@@ -114,9 +115,9 @@
                             <polyline points="17 8 12 3 7 8"></polyline>
                             <line x1="12" y1="3" x2="12" y2="15"></line>
                         </svg>
-                        <h3>Drop audio files here</h3>
-                        <p>or click to select</p>
-                        <input type="file" id="fileInput" accept="audio/*" style="display:none;">
+                        <h3>Drop an audio or video file here</h3>
+                        <p id="uploadStatus">or click to choose one. The file stays on this device.</p>
+                        <input type="file" id="fileInput" accept="audio/*,video/*" style="display:none;">
                     </div>
 
                     <!-- Upload Settings -->
