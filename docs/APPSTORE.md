@@ -1,6 +1,6 @@
 # Echo - App Store Connect submission package
 
-Status lives in `asc versions list --app 6782604262`. As of 2026-10-20: iPhone and Watch 2.0 live, Mac 2.0 in review. The listing name still reads Notate; it changes to Echo on the next editable app info (docs/roadmap.md). If the optional account ships, the privacy answers below change in the same release.
+Status lives in `asc versions list --app 6782604262`. As of 2026-12-22: iPhone 3.1.0 and Mac 3.0.1 live. The listing name reads Echo Transcribe (docs/roadmap.md). If the optional account ships, the privacy answers below change in the same release.
 
 - Privacy policy: https://echo.jaybulb.com/privacy.html
 - Privacy manifest bundled, `ITSAppUsesNonExemptEncryption=false`.

@@ -24,8 +24,9 @@ No paid API. Transcription costs nothing to serve because it runs on the phone o
 
 ## Where we are
 
-- 2026-10-20: renamed back to Echo. The store still says Notate until Apple accepts the name.
-- 2026-11-01: Apple refused both Echo and Calliope as store names. The free names are listed in `docs/roadmap.md`.
+- 2026-10-20: renamed back to Echo. The store still said Notate then.
+- 2026-11-01: Apple refused both Echo and Calliope as store names.
+- 2026-12-22: the store lists the app as Echo Transcribe, live on iPhone and Mac.
 - Repo notes: 1.4.0 removed the unlock and the paywall, so the price is the only money.
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 

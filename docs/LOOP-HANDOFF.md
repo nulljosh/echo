@@ -16,14 +16,14 @@ Rules for every tick:
 - The loop is stopped. The last recorded state is 3.0.0 WAITING_FOR_REVIEW on iPhone and Mac (submitted 2026-10-26); it was not rechecked tonight, so run `asc versions list --app 6782604262` first.
 - 3.1.0 is tagged (2026-11-15): Word (DOCX) export everywhere, and the Mac hot key moved to Control-Shift-Space because Control-Option-Space is macOS's input-source key. Closing the window and pressing the hot key reopens Echo already recording (commit 348e0fe). Published as a GitHub release on 2026-11-23.
 - The keyboard has still not been walked on a real iPhone, so PR #51 stays held.
-- Mac 2.0 and iPhone 2.0 are live. The store listing still says Notate until 3.0.0 clears review and the app info is editable.
+- Update 2026-12-22: iPhone 3.1.0 and Mac 3.0.1 are live. The store listing says Echo Transcribe, so the rename is settled.
 - The landing hero was rebuilt Keyrate-style, committed (fe2ea6b), pushed and deployed on 2026-11-23.
 - Repo nulljosh/echo, folder ~/Documents/Code/echo, site https://echo.jaybulb.com (Pages project voxprint).
 
 ## Next, in order
 1. Joshua walks the keyboard on a real iPhone: add it, allow Full Access, dictate into Messages, stop from the keyboard. Nothing below should build on the keyboard until this is done.
 2. Press Control-Shift-Space for real in another app (Tink, speak, press again, Pop, paste). The test only sends the Carbon event.
-3. Check 3.0.0 with `asc versions list --app 6782604262`. If rejected, read the reason and fix it. When it clears: store rename to Echo, read back 3 times.
+3. Check the store with `asc versions list --app 6782604262`. If a version is rejected, read the reason and fix it.
 4. Keep the session warm for a few minutes after a dictation, so the next one starts without opening Echo. Only after step 1.
 5. Sign in with Apple and the App Store video header need Joshua's yes.
 
