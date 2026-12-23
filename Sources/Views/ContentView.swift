@@ -165,7 +165,13 @@ struct ContentView: View {
                 .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
         } detail: {
             transcript
-                .safeAreaInset(edge: .bottom) { recordButton.padding(.vertical, 12) }
+                .safeAreaInset(edge: .bottom) {
+                    VStack(spacing: 12) {
+                        if engine.isRecording && engine.meetingMode && pro.isPro { notesField }
+                        recordButton
+                    }
+                    .padding(.vertical, 12)
+                }
                 .safeAreaInset(edge: .bottom, spacing: 0) { macBar }
                 .overlay {
                     if isDropTargeted {
@@ -175,6 +181,22 @@ struct ContentView: View {
                 .onDrop(of: Self.audioTypes, isTargeted: $isDropTargeted) { handleDrop(providers: $0) }
                 .toolbar { ToolbarItem(placement: .primaryAction) { upgradeRing } }
         }
+    }
+
+    /// Rough notes while a meeting records. Summarize builds the summary around them.
+    private var notesField: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Your notes").font(.echo(13, .semibold)).foregroundStyle(.secondary)
+            TextEditor(text: $engine.roughNotes)
+                .font(.echo(15))
+                .scrollContentBackground(.hidden)
+                .padding(8)
+                .frame(height: 84)
+                .background(Color.gray.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
+                .accessibilityLabel("Your notes")
+        }
+        .frame(maxWidth: 680)
+        .padding(.horizontal, 20)
     }
 
     /// The Mac's bottom bar: Settings and Meeting on the left, Share and More on the right. Record sits in the page above it.

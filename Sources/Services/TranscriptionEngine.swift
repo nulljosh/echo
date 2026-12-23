@@ -91,6 +91,8 @@ class TranscriptionEngine: ObservableObject {
     @Published var meetingMode = TranscriptionEngine.settings.bool(forKey: "notate.meetingMode") {
         didSet { TranscriptionEngine.settings.set(meetingMode, forKey: "notate.meetingMode") }
     }
+    /// Rough notes typed while a meeting records. Saved with its history entry, then cleared.
+    @Published var roughNotes = ""
     #endif
     let bufferLock = NSLock()
     var audioBuffer: [Float] = []

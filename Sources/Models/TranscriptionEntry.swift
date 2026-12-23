@@ -18,6 +18,8 @@ struct TranscriptionEntry: Identifiable, Codable {
     var summary: TranscriptSummary?
     /// Timed lines (seconds from the start), for subtitles. Older entries have none.
     var lines: [TimedLine]?
+    /// Rough notes typed during a meeting. The summary is built around them.
+    var notes: String?
 
     init(text: String, duration: TimeInterval, model: String) {
         self.id = UUID()

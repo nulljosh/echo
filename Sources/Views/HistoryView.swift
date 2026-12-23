@@ -6,11 +6,11 @@ struct HistoryView: View {
     @ObservedObject var speech: SpeechManager
     @State private var query = ""
 
-    /// Every word of the search must appear in the transcript or its summary. Case and accents don't matter.
+    /// Every word of the search must appear in the transcript, its rough notes or its summary. Case and accents don't matter.
     static func matches(_ entry: TranscriptionEntry, _ query: String) -> Bool {
         let words = query.split(whereSeparator: \.isWhitespace)
         guard !words.isEmpty else { return true }
-        let haystack = entry.text + " " + (entry.summary.map { $0.summary + " " + $0.actionItems.joined(separator: " ") } ?? "")
+        let haystack = entry.text + " " + (entry.notes ?? "") + " " + (entry.summary.map { $0.summary + " " + $0.actionItems.joined(separator: " ") } ?? "")
         return words.allSatisfy { haystack.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
     }
 
@@ -64,6 +64,10 @@ struct HistoryRow: View {
             Text(entry.text)
                 .font(.echo(15))
                 .lineLimit(expanded ? nil : 2)
+            if expanded, let notes = entry.notes {
+                Text("Your notes").font(.echo(13, .semibold)).foregroundStyle(.secondary).padding(.top, 4)
+                Text(notes).font(.echo(15)).foregroundStyle(.secondary)
+            }
         }
         .padding(.vertical, 4)
         .contentShape(Rectangle())
