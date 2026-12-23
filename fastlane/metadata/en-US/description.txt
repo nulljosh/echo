@@ -1,6 +1,6 @@
 Echo transcribes speech, music, and audio files entirely on your iPhone, iPad and Mac. No account needed and no cloud. Your audio never leaves the device.
 
-Powered by an on-device Whisper model, Echo transcribes live from the microphone or from audio files you import. Whether it's your voice, song lyrics, podcasts, or lectures, everything runs locally, so it works on a plane, in a basement, anywhere, and nothing you say is ever uploaded.
+The speech models run on the device itself: Whisper is built in, and Apple's own is used where the system has it. Echo transcribes live from the microphone or from audio files you import. Whether it's your voice, song lyrics, podcasts, or lectures, everything runs locally, so it works on a plane, in a basement, anywhere, and nothing you say is ever uploaded.
 
 FREE
 - Unlimited live microphone transcription
@@ -13,7 +13,7 @@ ECHO PRO
 - Transcribe audio files
 - Hear both sides of a call on the Mac
 - Clean up and summarize, on devices with Apple Intelligence
-- The large model, the most accurate
+- The large model, the most accurate (downloads once, then works offline)
 
 WHY ECHO
 - On device. Your voice stays yours.

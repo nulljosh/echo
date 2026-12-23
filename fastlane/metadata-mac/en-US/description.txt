@@ -14,7 +14,7 @@ ECHO PRO
 - Meetings: hear your microphone and the call, with lines marked You or Them. No bot joins.
 - Transcribe audio files
 - Clean up and summarize, on Macs with Apple Intelligence
-- The large model, the most accurate
+- The large model, the most accurate (downloads once, then works offline)
 
 WHY ECHO
 - On device. Your voice stays yours.

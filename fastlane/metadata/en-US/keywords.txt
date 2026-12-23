@@ -1,1 +1,1 @@
-transcription,voice,whisper,dictation,audio,recorder,offline,private,notes,memo,meeting,lecture,srt
+voice,memo,dictation,keyboard,lecture,interview,meeting,audio,file,recorder,subtitle,notes

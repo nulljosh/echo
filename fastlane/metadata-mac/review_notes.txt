@@ -2,6 +2,8 @@ Echo turns speech into text on the Mac itself. Nothing needs an account.
 
 TO SEE IT: press the round record button, allow the microphone, speak for a few seconds, press it again. The text appears and stays in History (the sidebar button, top left).
 
+OFFLINE: two speech models ship inside the app, so recording works in airplane mode from the first launch. Only the large model (Pro) or the base model, if picked by hand in Settings, downloads once.
+
 ECHO PRO (new in 3.2): an optional auto-renewing subscription, monthly or yearly, with a free trial. To see it: press the gear in the bottom bar to open Settings, then Get Echo Pro. It uses Apple's standard subscription screen with the price, the trial, Restore, the terms and the privacy policy. Pro adds meetings, audio files, Clean Up and Summarize, and the large model. Recording, history and export are free. People who had Echo before 3.2 keep everything without subscribing. The two plans are submitted with the iPhone version of this same app.
 
 MEETINGS (Pro): press the Meeting button in the bottom bar (two people and a sound wave), then record while a call or any other sound plays on the Mac. The first time, macOS asks for Screen and System Audio Recording. Echo uses it only to hear the sound: the picture is never used or saved, and nothing is uploaded. Without that permission Echo keeps recording the microphone alone.
