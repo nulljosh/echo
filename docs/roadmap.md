@@ -37,4 +37,6 @@ Blocked on Joshua picking the new name (2026-11-01). Apple refused both "Echo" a
 ## Later
 
 - [ ] Native (KMP) port. Sibling apps have one, this one does not.
+- Granola (https://www.granola.ai/, Joshua's link, compared 2026-12-22 from general knowledge, the site was not opened): like Echo's Mac meetings, it hears the call with no bot and writes up notes and next steps. Two differences matter. Granola does its work in the cloud, Echo does it on the device. Granola lets you type rough notes during the call and builds the write-up around them, Echo only has the transcript to go on.
+- [ ] Rough notes in a meeting, the idea worth taking from Granola: type a few lines while recording, save them with the history entry, and have Summarize (`Sources/Services/Cleanup.swift`) build the summary around them. On device, like the rest.
 - Skip: required accounts, SOC 2. Transcription never touches a server. That is the pitch.
