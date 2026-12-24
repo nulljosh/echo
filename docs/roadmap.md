@@ -4,7 +4,7 @@ History lives in git log. This file only holds what is still open. Repo versions
 
 ## Store name
 
-Blocked on Joshua picking the new name (2026-11-01). Apple refused both "Echo" and "Calliope" on the 3.0.1 app info on 2026-11-01 ("already being used"). By the one-name rule the brand moves to a word Apple takes. Probed free: Stenograph, Stenotype, Logograph, Tachygraph, Locutor, Utterer, Elocution. Taken: Amanuensis Transcript Phonograph Murmur Parlance Diction Scrivener Phoneme Whisper Dictaphone Shorthand Lector Recitation Enunciate Vocable Sonority Timbre Cadence Polyphony Antiphon Euphony Resonance Reverb. iOS and Mac 3.0.1 drafts exist (metadata copied from 3.0.0) and keep the app info editable; the listing is back to Notate.
+The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice). Apple had refused "Echo" and "Calliope" on 2026-11-01 ("already being used"). The in-app and brand name stays Echo.
 
 ## v2.5: Apple first, part 2
 
@@ -27,7 +27,6 @@ Blocked on Joshua picking the new name (2026-11-01). Apple refused both "Echo" a
 
 - [ ] App Store video header (new in iOS 27, autoplays at the top of the product page). Target: iPhone 3.2.0, the next version to send (App Store Connect on 2026-12-22: 3.1.0 is live, 3.2.0 is not sent yet; a live version cannot take new media). Still to do: cut launch/echo-promo.mp4 to Apple's preview spec (the spec is not in this repo), attach it to the 3.2.0 version with `asc`, then check the crop on a real iPhone, since the ASC preview is reportedly off.
 
-- [ ] Store name to Echo once 3.0.0 clears review and an app info is editable (both are locked now: one live, one waiting for review): `asc apps info list --app 6782604262`, then `asc apps rename --app 6782604262 --app-info <editable id> --locale en-US --name Echo` (fallback Calliope), read back 3 times, then ship a build that says Echo.
 - [ ] 3.0.0 on iPhone, Watch and Mac, waiting for review (submitted 2026-10-26). Mac 2.0 and iPhone 2.0 are live. If Apple rejects, read the reason in Resolution Center and fix it.
 - [ ] Before the next submission: update the ASC privacy answers and PrivacyInfo.xcprivacy per docs/APPSTORE.md, and run one real sign up, confirm, sign in, rename and delete with an inbox Joshua owns.
 - [ ] Sign in with Apple: enable the capability on com.nulljosh.echo, regenerate the iOS and Watch profiles, add the bundle IDs to APPLE_AUDIENCES on jaybulb-api (the id_token grant already exists). Needs Joshua's yes.
