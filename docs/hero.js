@@ -92,13 +92,15 @@
     ];
     depths.forEach(function (d, di) {
       var layer = sky.appendChild(el('div', 'layer ' + d.cls));
-      var n = few ? (d.cls === 'near' ? 0 : Math.ceil(d.n / 2)) : d.n;
+      var n = few ? { far: 3, mid: 2, near: 0 }[d.cls] : d.n;
       for (var i = 0; i < n; i++) {
         // stratified: alternate sides, each chip its own slice of height, jittered so none pile up
         var side = i % 2, slot = Math.floor(i / 2), slots = Math.ceil(n / 2);
         var band = d.cls === 'far' ? 24 : 13;
         var x = side ? 96 - band + rnd() * band - 4 : 2 + rnd() * band;
         var y = 4 + (slot + .15 + rnd() * .7) * (64 / slots);
+        // a phone has no side margins, so there the chips keep to the strip above the title
+        if (few) { x = (i + (d.cls === 'far' ? .55 : .1) + rnd() * .3) * (92 / n); y = 1.5 + rnd() * 5; }
         var hot = d.cls !== 'far' && rnd() < .25;
         var c = layer.appendChild(el('span', 'chip' + (hot ? ' hot' : ''), chips[(i * 7 + di * 5 + 2) % chips.length]));
         c.style.cssText = 'left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;--s:' + d.size + 'px;opacity:' + d.o + ';' +
