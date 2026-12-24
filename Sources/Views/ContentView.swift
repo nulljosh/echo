@@ -60,7 +60,12 @@ struct ContentView: View {
                 // A dictation the app never finished (it was killed while listening) must not leave the keyboard stuck.
                 if !engine.isRecording { DictationBridge.state = .idle }
                 #endif
-                if IntentInbox.takePendingStart() { engine.startRecording() } // launched by Shortcuts or the Action button
+                if IntentInbox.takePendingStart() { // launched by Shortcuts, the Action button or the Mac hot key
+                    engine.startRecording()
+                    #if os(macOS)
+                    if engine.isRecording { NSSound(named: "Tink")?.play() } // the hot key with no window open lands here
+                    #endif
+                }
                 await engine.loadModel()
                 if CommandLine.arguments.contains("-ECHO_DEMO"), // promo footage, see TranscriptionEngine.runDemo
                    let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
@@ -172,7 +177,7 @@ struct ContentView: View {
                     }
                     .padding(.vertical, 12)
                 }
-                .safeAreaInset(edge: .bottom, spacing: 0) { macBar }
+                .nativeBottomBar { macBar }
                 .overlay {
                     if isDropTargeted {
                         RoundedRectangle(cornerRadius: 20).stroke(Color.accentColor, lineWidth: 2).padding(8)
@@ -201,7 +206,7 @@ struct ContentView: View {
 
     /// The Mac's bottom bar: Settings and Meeting on the left, Share and More on the right. Record sits in the page above it.
     private var macBar: some View {
-        // One connected capsule, like the iPhone's bottom bar.
+        // Apple's native bottom bar (nativeBottomBar), like the iPhone's .bottomBar toolbar.
         HStack(spacing: 20) {
             settingsButton
             // Meeting: also hear the call (what the Mac plays). No bot joins, nothing leaves the Mac.
@@ -222,8 +227,6 @@ struct ContentView: View {
         .controlSize(.large)
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
-        .glassCapsule()
-        .padding(.bottom, 12)
     }
     #endif
 

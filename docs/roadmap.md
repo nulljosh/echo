@@ -25,7 +25,7 @@ Blocked on Joshua picking the new name (2026-11-01). Apple refused both "Echo" a
 
 ## Store and account (needs Joshua or Apple)
 
-- [ ] App Store video header (new in iOS 27, autoplays at the top of the product page). Cut launch/echo-promo.mp4 to Apple's spec and attach it to the next iOS version (a live version cannot take new media). Check the crop on a real device, the ASC preview is reportedly off.
+- [ ] App Store video header (new in iOS 27, autoplays at the top of the product page). Target: iPhone 3.2.0, the next version to send (App Store Connect on 2026-12-22: 3.1.0 is live, 3.2.0 is not sent yet; a live version cannot take new media). Still to do: cut launch/echo-promo.mp4 to Apple's preview spec (the spec is not in this repo), attach it to the 3.2.0 version with `asc`, then check the crop on a real iPhone, since the ASC preview is reportedly off.
 
 - [ ] Store name to Echo once 3.0.0 clears review and an app info is editable (both are locked now: one live, one waiting for review): `asc apps info list --app 6782604262`, then `asc apps rename --app 6782604262 --app-info <editable id> --locale en-US --name Echo` (fallback Calliope), read back 3 times, then ship a build that says Echo.
 - [ ] 3.0.0 on iPhone, Watch and Mac, waiting for review (submitted 2026-10-26). Mac 2.0 and iPhone 2.0 are live. If Apple rejects, read the reason in Resolution Center and fix it.
