@@ -1,6 +1,6 @@
 // Runs Whisper off the main thread so the page stays smooth. The engine comes from jsDelivr and the model from Hugging
 // Face, both pinned, and the browser keeps them for next time. _headers lets only this file reach those two.
-import { RATE, lines } from './transcript.js';
+import { RATE, lines, stuck } from './transcript.js';
 
 const ENGINE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
 let engine, loaded, asr;
@@ -44,8 +44,11 @@ onmessage = async ({ data: { samples, cut, language, model } }) => {
     const said = [];
     for (const [from, to] of cut) {
       postMessage({ status: 'writing', share: from / samples.length, said, language: lang });
-      const { chunks } = await asr(samples.subarray(from, to), { language: lang, task: 'transcribe', return_timestamps: true });
-      said.push(...lines(chunks, from / RATE, (to - from) / RATE));
+      const piece = samples.subarray(from, to), how = { language: lang, task: 'transcribe', return_timestamps: true };
+      let heard = await asr(piece, how);
+      // Stuck on one phrase: write this piece again, never letting the same four tokens come twice.
+      if (stuck(heard.text)) heard = await asr(piece, { ...how, no_repeat_ngram_size: 4 });
+      said.push(...lines(heard.chunks, from / RATE, (to - from) / RATE));
     }
     postMessage({ done: true, said, language: lang });
   } catch (e) { postMessage({ error: String(e?.message ?? e) }); }

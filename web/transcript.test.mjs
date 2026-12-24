@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RATE, pieces, lines, cues, srt, vtt, txt, stamp } from '../docs/transcript.js';
+import { RATE, pieces, lines, stuck, cues, srt, vtt, txt, stamp } from '../docs/transcript.js';
 
 const tone = (seconds) => Float32Array.from({ length: seconds * RATE }, (_, i) => 0.3 * Math.sin(i / 5));
 
@@ -22,6 +22,14 @@ test('a long recording is cut in the pause, not through a word', () => {
 test('times move to where the piece sits, and an open end stops with the piece', () => {
   assert.deepEqual(lines([{ timestamp: [1, 3], text: ' Hi. ' }, { timestamp: [3, null], text: ' Bye.' }, { timestamp: [5, 6], text: ' ' }], 100, 20),
     [{ start: 101, end: 103, text: 'Hi.' }, { start: 103, end: 120, text: 'Bye.' }]);
+});
+
+test('a phrase written over and over is stuck, a speech that repeats itself is not', () => {
+  assert.ok(stuck("Je l'ai dit, je l'ai dit, je l'ai dit, je l'ai dit, je l'ai dit"));
+  assert.ok(stuck('Well. Thank you. Thank you. Thank you. Thank you.'));
+  assert.ok(!stuck('No, no, no, no. Not today.'));
+  assert.ok(!stuck('Ask not what your country can do for you, ask what you can do for your country. '.repeat(6)));
+  assert.ok(!stuck(''));
 });
 
 const long = { start: 0, end: 12, text: 'And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country, and then ask once more.' };

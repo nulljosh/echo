@@ -36,6 +36,19 @@ export function lines(chunks, offset, length) {
   }).filter((l) => l.text);
 }
 
+/** The model can get stuck and write one short phrase over and over. People rarely say eight words or fewer four times
+ *  in a row, so that counts as stuck. A single word needs eight: "no, no, no, no" is something people do say. */
+export function stuck(text) {
+  const w = text.toLowerCase().split(/[^\p{L}\p{N}'’]+/u).filter(Boolean);
+  for (let n = 1; n <= 8; n++) {
+    for (let i = n, same = 0; i < w.length; i++) {
+      same = w[i] === w[i - n] ? same + 1 : 0;
+      if (same >= n * (n === 1 ? 7 : 3)) return true;
+    }
+  }
+  return false;
+}
+
 /** Lines as subtitles: at most two rows of 42 characters on screen, a long line shared out by its length. */
 export function cues(said, row = 42) {
   return said.flatMap(({ start, end, text }) => {
