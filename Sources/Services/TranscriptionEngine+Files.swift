@@ -90,7 +90,8 @@ extension TranscriptionEngine {
         if let i = entries.firstIndex(where: { $0.text == text }), let saved = entries[i].summary { summary = saved; return }
         isSummarizing = true
         defer { isSummarizing = false }
-        guard let result = try? await Summarizer.summarize(text) else { return }
+        let notes = entries.first { $0.text == text }?.notes
+        guard let result = try? await Summarizer.summarize(text, notes: notes) else { return }
         summary = result
         if let i = entries.firstIndex(where: { $0.text == text }) {
             entries[i].summary = result
