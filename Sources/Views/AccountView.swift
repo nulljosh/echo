@@ -1,3 +1,4 @@
+import AuthenticationServices
 import SwiftUI
 
 /// The Account row in Settings: sign in when signed out, the profile when signed in.
@@ -25,6 +26,7 @@ struct AccountSection: View {
 struct SignInView: View {
     @ObservedObject var account: Account
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @State private var creating = false
     @State private var name = ""
     @State private var email = ""
@@ -76,6 +78,17 @@ struct SignInView: View {
                 }
             }
 
+            if Account.appleReady {
+                Section {
+                    SignInWithAppleButton(.continue) { $0.requestedScopes = [.fullName, .email] } onCompletion: { finishApple($0) }
+                        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                        .frame(height: 44)
+                        .disabled(account.busy)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                }
+            }
+
             if let message {
                 Section { Text(message).foregroundStyle(.secondary) }
             }
@@ -83,6 +96,25 @@ struct SignInView: View {
         .formStyle(.grouped)
         .navigationTitle("Account")
         .onChange(of: creating) { _, _ in message = nil }
+    }
+
+    private func finishApple(_ result: Result<ASAuthorization, Error>) {
+        if case .failure(let error) = result, (error as? ASAuthorizationError)?.code == .canceled { return }
+        guard case .success(let authorization) = result,
+              let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let idToken = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }) else {
+            message = "Couldn't sign in with Apple. Try again."
+            return
+        }
+        let name = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) } ?? ""
+        Task {
+            do {
+                try await account.signInWithApple(idToken: idToken, name: name)
+                dismiss()
+            } catch {
+                message = error.localizedDescription
+            }
+        }
     }
 
     private func submit() {

@@ -29,7 +29,12 @@ The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice). App
 
 - [ ] 3.0.0 on iPhone, Watch and Mac, waiting for review (submitted 2026-10-26). Mac 2.0 and iPhone 2.0 are live. If Apple rejects, read the reason in Resolution Center and fix it.
 - [ ] Before the next submission: update the ASC privacy answers and PrivacyInfo.xcprivacy per docs/APPSTORE.md, and run one real sign up, confirm, sign in, rename and delete with an inbox Joshua owns.
-- [ ] Sign in with Apple: enable the capability on com.nulljosh.echo, regenerate the iOS and Watch profiles, add the bundle IDs to APPLE_AUDIENCES on jaybulb-api (the id_token grant already exists). Needs Joshua's yes.
+- [ ] Sign in with Apple: Joshua said yes and the app code is in, with the button hidden (`Account.appleReady`). Account steps left, in order:
+  1. In the Apple developer account, enable Sign in with Apple on com.nulljosh.echo.
+  2. Regenerate the iOS and Watch profiles, and the Mac one, which shares the bundle ID.
+  3. Add `com.apple.developer.applesignin` with the value `Default` (an array of one) to `Sources/iOS/Echo.entitlements` and `Sources/macOS/voxprint-mac.entitlements`. Doing this before step 2 breaks signing.
+  4. On jaybulb-api, add com.nulljosh.echo to APPLE_AUDIENCES (the id_token grant already exists). Check it takes `provider` and `id_token` as the app sends them, with no nonce, and that deleting an account also revokes its Apple sign in, which Apple requires.
+  5. Add Sign in with Apple to `docs/privacy.html`, set `Account.appleReady` to true, then sign in, sign out and delete once on a real iPhone and Mac.
 - [ ] One real call in meeting mode on the Mac (the screen audio permission prompt needs a person).
 - [ ] ElevenLabs playback (Joshua's note). It would send transcript text to a cloud service, so it breaks "nothing leaves the device" unless it is opt-in. His call.
 
