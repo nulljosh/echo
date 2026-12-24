@@ -4,6 +4,7 @@
 // --pages skips the speech model, for a computer too small to run it. CI runs everything.
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { stuck } from '../docs/transcript.js';
 
 const BASE = process.env.BASE ?? 'http://localhost:8799', SITE = 'https://echo.jaybulb.com';
 const GUIDES = ['transcribe-audio', 'voice-memo-to-text', 'audio-to-srt', 'meeting-transcript-without-a-bot'];
@@ -72,7 +73,7 @@ if (!process.argv.includes('--pages')) {
   [said, text] = await add('long.mp3');
   check((text.match(/what your country can do for you/gi) ?? []).length >= 5, `Wi-Fi off, 66 seconds of MP3 in several pieces: ${said} | ${text}`);
   [said, text] = await add('french.mp3');
-  check(/\b(les?|une?|des|que|dans|et)\b/i.test(text) && !/\bthe\b/i.test(text), `French is heard as French: ${said} | ${text}`);
+  check(/weak in French/.test(said) && text && !stuck(text) && !/\bthe\b/i.test(text), `quick model knows French when it hears it, and says it is weak there: ${said} | ${text}`);
   check(/no sound/.test((await add('silent.mp3'))[0]), 'silence is called silence');
   check(/can’t open/.test((await add({ name: 'notes.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('not a sound') }))[0]), 'a broken file says so');
   await ctx.setOffline(false);
@@ -85,6 +86,10 @@ if (!process.argv.includes('--pages')) {
   await page.click('[data-show=vtt]');
   check((await area.inputValue()).startsWith('WEBVTT\n\n00:'), 'VTT too');
   await page.screenshot({ path: `${SHOTS}/done-srt.png` });
+
+  await page.click('[data-show=txt]');
+  [said, text] = await add('french.mp3');
+  check((text.match(/\b(les?|une?|des|que|dans|et)\b/gi) ?? []).length >= 3 && !stuck(text) && !/\bthe\b|weak/i.test(text + said), `French, better model: ${said} | ${text}`);
 
   await page.goto(`${BASE}/app`);
   await page.click('[data-tab=upload]');

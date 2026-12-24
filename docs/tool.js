@@ -65,14 +65,16 @@ async function run(file) {
   texts = {};
   work.hidden = false; out.hidden = true; $('[data-do=stop]').hidden = false; area.readOnly = true;
   tool.classList.add('busy');
-  const began = Date.now();
+  const began = Date.now(), model = $('[name=model]').value;
+  let heard = 'en';
   try {
     const said = await transcribe(file, {
-      language: $('[name=language]').value, model: $('[name=model]').value,
-      on: ({ status, got, all, share, said: soFar }) => {
+      language: $('[name=language]').value, model,
+      on: ({ status, got, all, share, said: soFar, language }) => {
         if (status === 'reading') say(`Opening ${file.name}`);
         if (status === 'loading') say(got ? `Getting the speech model, ${Math.round(got / 1e6)} of ${Math.round(all / 1e6)} MB. Only the first time.` : 'Getting ready', got && got / all);
         if (status === 'writing') {
+          heard = language;
           say(`Writing, ${Math.round(share * 100)}% done`, share);
           if (soFar.length) { out.hidden = false; area.value = txt(soFar); area.scrollTop = area.scrollHeight; }
         }
@@ -80,7 +82,9 @@ async function run(file) {
     });
     if (!said.length) throw new Error('silent');
     for (const [k, [, write]] of Object.entries(FORMATS)) texts[k] = write(said);
-    say(`Done in ${clock((Date.now() - began) / 1000)}. Fix anything it misheard, then copy or download.`, null);
+    // The small model was made mostly from English, and it shows.
+    const weak = model === 'quick' && heard !== 'en' ? ` Quick is weak in ${names.of(heard)}. Try Better for this one.` : '';
+    say(`Done in ${clock((Date.now() - began) / 1000)}.${weak} Fix anything it misheard, then copy or download.`, null);
     out.hidden = false; area.readOnly = false;
     pick(show);
   } catch (e) {
