@@ -14,6 +14,9 @@ final class Account: ObservableObject {
     static let api = URL(string: "https://api.jaybulb.com")!
     /// Where the confirm and reset emails land: a page that finishes the reset in the browser.
     static let returnPage = "https://echo.jaybulb.com/account"
+    /// Shows the Sign in with Apple button. Off until the account steps in docs/roadmap.md are done:
+    /// without the capability Apple refuses every try.
+    static let appleReady = false
     private static let refreshKey = "echo.account.refresh"
 
     @Published private(set) var user: User?
@@ -41,6 +44,19 @@ final class Account: ObservableObject {
         try await run {
             let session = try await self.call("/auth/token?grant_type=password", body: ["email": email, "password": password])
             self.adopt(session)
+        }
+    }
+
+    /// Signs in with the identity token from Apple. The server makes the account the first time.
+    /// Apple only shares the name on that first sign in, so it is saved then.
+    func signInWithApple(idToken: String, name: String) async throws {
+        try await run {
+            let session = try await self.call("/auth/token?grant_type=id_token", body: ["provider": "apple", "id_token": idToken])
+            self.adopt(session)
+            if !name.isEmpty, self.user?.name.isEmpty == true,
+               let u = try? await self.authed("/auth/user", method: "PUT", body: ["data": ["full_name": name]]) {
+                self.user = Self.user(from: u)
+            }
         }
     }
 

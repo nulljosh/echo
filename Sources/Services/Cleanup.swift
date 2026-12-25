@@ -61,25 +61,40 @@ enum Summarizer {
         """
     // ponytail: chars per chunk keeps each request well inside the on-device context window
     static let chunkChars = 6_000
+    /// Rough notes go in with every chunk, so they are capped too. History keeps them whole.
+    static let notesChars = 1_500
 
-    static func summarize(_ text: String) async throws -> TranscriptSummary? {
+    /// What the model reads: the transcript, after the person's own rough notes when there are any.
+    static func prompt(_ text: String, notes: String?) -> String {
+        guard let notes, !notes.isEmpty else { return "Transcript:\n" + text }
+        return """
+            Rough notes the listener typed. They show what matters most, so build the summary around them and \
+            use the transcript for the details:
+            \(notes.prefix(notesChars))
+
+            Transcript:
+            \(text)
+            """
+    }
+
+    static func summarize(_ text: String, notes: String? = nil) async throws -> TranscriptSummary? {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, macOS 26.0, *) {
             guard Cleanup.isAvailable, !text.isEmpty else { return nil }
             // Long transcripts: notes per chunk first, then one pass over the notes.
             var source = text
             if text.count > chunkChars {
-                var notes: [String] = []
+                var parts: [String] = []
                 var rest = Substring(text)
                 while !rest.isEmpty {
                     let piece = rest.prefix(chunkChars)
                     rest = rest.dropFirst(piece.count)
-                    let part = try await notesFor(String(piece))
-                    notes.append(part.summary + (part.actionItems.isEmpty ? "" : " Tasks: " + part.actionItems.joined(separator: "; ")))
+                    let part = try await notesFor(String(piece), notes: notes)
+                    parts.append(part.summary + (part.actionItems.isEmpty ? "" : " Tasks: " + part.actionItems.joined(separator: "; ")))
                 }
-                source = notes.joined(separator: "\n")
+                source = parts.joined(separator: "\n")
             }
-            let final = try await notesFor(source)
+            let final = try await notesFor(source, notes: notes)
             return TranscriptSummary(summary: final.summary.trimmingCharacters(in: .whitespacesAndNewlines),
                                      actionItems: final.actionItems.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty })
         }
@@ -89,10 +104,10 @@ enum Summarizer {
 
     #if canImport(FoundationModels)
     @available(iOS 26.0, macOS 26.0, *)
-    private static func notesFor(_ text: String) async throws -> GeneratedNotes {
+    private static func notesFor(_ text: String, notes: String?) async throws -> GeneratedNotes {
         let session = LanguageModelSession(instructions: instructions)
         // Temperature 0: the same transcript gives the same notes.
-        return try await session.respond(to: "Transcript:\n" + text, generating: GeneratedNotes.self, options: GenerationOptions(temperature: 0)).content
+        return try await session.respond(to: prompt(text, notes: notes), generating: GeneratedNotes.self, options: GenerationOptions(temperature: 0)).content
     }
     #endif
 }

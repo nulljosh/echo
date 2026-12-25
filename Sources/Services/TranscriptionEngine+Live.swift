@@ -146,6 +146,14 @@ extension TranscriptionEngine {
         if !trimmed.isEmpty, !CommandLine.arguments.contains("-ECHO_DEMO") { // promo footage never lands in real history
             var entry = TranscriptionEntry(text: trimmed, duration: duration, model: selectedModel)
             entry.lines = finalLines.isEmpty ? nil : finalLines
+            #if os(macOS)
+            // Nothing heard means no entry, so the notes stay in the field for the next meeting.
+            let notes = roughNotes.trimmingCharacters(in: .whitespacesAndNewlines)
+            if meetingMode, !notes.isEmpty {
+                entry.notes = notes
+                roughNotes = ""
+            }
+            #endif
             addEntry(entry)
         }
         recordingStart = nil
