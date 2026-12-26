@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Transcribe audio to text without uploading it | Echo</title>
+<meta name="description" content="Drop in an MP3, M4A, WAV or video and get the words back. The speech model runs in your browser, so the recording never leaves your device. Free, no sign up.">
+<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07111d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://echo.jaybulb.com/transcribe-audio">
+<meta name="apple-itunes-app" content="app-id=6782604262">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Echo">
+<meta property="og:title" content="Transcribe audio to text without uploading it">
+<meta property="og:description" content="Drop in an MP3, M4A, WAV or video and get the words back. The speech model runs in your browser, so the recording never leaves your device. Free, no sign up.">
+<meta property="og:url" content="https://echo.jaybulb.com/transcribe-audio">
+<meta property="og:image" content="https://echo.jaybulb.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="landing.css?v=6">
+<link rel="stylesheet" href="guide.css?v=1">
+<link rel="modulepreload" href="transcript.js">
+<link rel="modulepreload" href="transcribe.js">
+<script src="tool.js" type="module"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Echo audio to text", "url": "https://echo.jaybulb.com/transcribe-audio", "description": "Drop in an MP3, M4A, WAV or video and get the words back. The speech model runs in your browser, so the recording never leaves your device. Free, no sign up.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript and WebAssembly", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Echo", "item": "https://echo.jaybulb.com/"}, {"@type": "ListItem", "position": 2, "name": "Transcribe audio to text without uploading it", "item": "https://echo.jaybulb.com/transcribe-audio"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav" aria-label="Site">
+  <nav class="nav-links" aria-label="Main">
+    <a href="/#features">Features</a>
+    <a href="/#guides">Free tools</a>
+    <a href="/app">Web app</a>
+  </nav>
+  <a class="nav-brand" href="/" aria-label="Echo home"><img src="icon.svg" alt="" width="28" height="28"><span>Echo</span></a>
+  <div class="nav-end">
+    <a class="nav-get" href="https://github.com/nulljosh/echo">GitHub</a>
+    <a class="btn btn-solid" href="https://apps.apple.com/app/id6782604262">Get Echo</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="guide-top">
+  <div class="wrap center">
+    <h1>Transcribe audio to text without uploading it</h1>
+    <p class="lead">Drop in a recording and this page writes it down. The work happens in your browser, so the file never leaves your device. Free, no sign up.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="tool" data-show="txt"><noscript>This tool needs JavaScript, because the work happens in your browser.</noscript></div></div>
+
+<article class="guide">
+  <h2>What happens to your recording</h2>
+  <p>Most transcription sites send your file to their computers, write it down there and send the words back. This page does it the other way round. It brings the speech model to you.</p>
+  <ol>
+    <li><b>Your browser opens the file</b> and reads the sound out of it.</li>
+    <li><b>The first time, it downloads a speech model.</b> That is about 80 MB, or 45 MB for Quick. Your browser keeps it for next time.</li>
+    <li><b>Your own device writes the words.</b> You see them appear a piece at a time.</li>
+  </ol>
+  <h2>Check it yourself</h2>
+  <p>You don't have to take our word for it. Press <b>Try a sample</b> and wait for the text. Now turn off your Wi-Fi, and your mobile data if you're on a phone, and add your own file. It still works, because there is nothing to send.</p>
+  <h2>Which files work</h2>
+  <p>MP3, M4A, WAV and AAC, and the sound from MP4 video. If your browser can play a file, this page can usually read it. Some older voice recorders save AMR or WMA files, which most browsers can't open, so save those as MP3 first.</p>
+  <h2>How good is it?</h2>
+  <p>Good with one clear voice near the microphone. Worse with noise, strong accents, unusual names and people talking over each other. It uses the smaller Whisper models, because a web page has to download them. Choose Better if you can wait, and read the text through before you rely on it.</p>
+  <p>It works best in English and other widely spoken languages. If it guesses the wrong language, pick yours from the list and run it again.</p>
+  <h2>When uploading is a problem</h2>
+  <p>An interview with a source. A session with a client. A family argument about a will. If you told someone the recording would stay between you, the simplest way to keep that promise is not to hand a copy to a company at all.</p>
+  <h2>Questions</h2>
+  <h3>Is there a length limit?</h3>
+  <p>No fixed one. A long recording takes a while, since your own device does the work, and a very long one can run a phone out of memory. Use a computer for anything over an hour, or cut it in two.</p>
+  <h3>Does it tell speakers apart?</h3>
+  <p>No, you get one block of text. Echo on the Mac can <a href="/meeting-transcript-without-a-bot">label a call as You and Them</a>.</p>
+  <h3>Can I do this every day without a web page?</h3>
+  <p>Yes, that's what the app is for. <a href="https://apps.apple.com/app/id6782604262">Echo for iPhone and Mac</a> has its models built in, so there is nothing to download, and it writes while you talk. Recording is free.</p>
+</article>
+
+<h2 class="guides-title">More free tools</h2>
+<nav class="guides" aria-label="More free tools">
+    <a href="/voice-memo-to-text"><b>Turn an iPhone voice memo into text</b><span>Find the transcript Apple made, or make one when it’s missing.</span></a>
+    <a href="/audio-to-srt"><b>Make an SRT subtitle file from audio or video</b><span>Subtitles with the times filled in, as SRT or VTT.</span></a>
+    <a href="/meeting-transcript-without-a-bot"><b>Transcribe a meeting without a bot in the call</b><span>From a recording, live on a Mac, or a phone on the table.</span></a>
+</nav>
+<div class="wrap" style="height:var(--sp-8)"></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand"><img src="icon.svg" alt="" width="40" height="40"><b>Echo</b><p>Say it once. It comes back written.</p></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="label">Echo</p><a href="https://apps.apple.com/app/id6782604262">App Store</a><a href="/app">Web app</a><a href="/#guides">Free tools</a><a href="/#features">Features</a><a href="/brand">Brand kit</a></div>
+      <div><p class="label">Source</p><a href="https://github.com/nulljosh/echo">GitHub</a><a href="https://github.com/nulljosh/echo/releases">Releases</a><a href="https://github.com/nulljosh/echo/blob/main/docs/WHITEPAPER.md">Whitepaper</a><a href="https://github.com/nulljosh/echo/blob/main/docs/CONTRIBUTING.md#security">Security</a></div>
+      <div><p class="label">More</p><a href="/privacy">Privacy</a><a href="mailto:info@jaybulb.com?subject=Echo">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+    </nav>
+  </div>
+  <div class="word-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
+  <p class="legal">&copy; 2026 Joshua Trommel &middot; Apache 2.0 &middot; Formerly Notate &middot; <a href="/privacy">Privacy</a></p>
+</footer>
+<script src="footer-band.js?v=2" defer></script>
+</body>
+</html>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://echo.jaybulb.com/</loc></url>
-<url><loc>https://echo.jaybulb.com/app.html</loc></url>
-<url><loc>https://echo.jaybulb.com/privacy.html</loc></url>
+<url><loc>https://echo.jaybulb.com/app</loc></url>
+<url><loc>https://echo.jaybulb.com/transcribe-audio</loc></url>
+<url><loc>https://echo.jaybulb.com/voice-memo-to-text</loc></url>
+<url><loc>https://echo.jaybulb.com/audio-to-srt</loc></url>
+<url><loc>https://echo.jaybulb.com/meeting-transcript-without-a-bot</loc></url>
+<url><loc>https://echo.jaybulb.com/privacy</loc></url>
 </urlset>

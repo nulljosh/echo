@@ -4,3 +4,7 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.jaybulb.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+# The transcriber's worker is the only file here that reaches outside: the pinned speech engine and model.
+/transcribe-worker.js
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/; connect-src https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.huggingface.co

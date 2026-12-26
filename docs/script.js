@@ -129,7 +129,7 @@ recordBtn.addEventListener('click', () => {
 
         // Set language for Web Speech API
         const languageCode = state.selectedLanguage === 'auto' ? 'en-US' : mapLanguageToCode(state.selectedLanguage);
-        recognition.language = languageCode;
+        recognition.lang = languageCode;
 
         recognition.start();
     } else {
@@ -168,46 +168,34 @@ fileInput.addEventListener('change', (e) => {
     }
 });
 
-function processFile(file) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-
-        audioContext.decodeAudioData(e.target.result, (audioBuffer) => {
-            const duration = Math.round(audioBuffer.duration);
-
-            // Transcribe audio file using Web Speech API via blob
-            const offlineContext = new OfflineAudioContext(
-                audioBuffer.numberOfChannels,
-                audioBuffer.length,
-                audioBuffer.sampleRate
-            );
-
-            const source = offlineContext.createBufferSource();
-            source.buffer = audioBuffer;
-            source.connect(offlineContext.destination);
-            source.start();
-
-            // Use Web Audio API to get audio data and transcribe
-            transcribeAudioBuffer(audioBuffer, duration);
+// Files are written down on this device by Whisper (transcribe.js), the same engine as the guide pages.
+async function processFile(file) {
+    if (state.fileRunning) return;
+    state.fileRunning = true;
+    const status = document.getElementById('uploadStatus');
+    try {
+        const { transcribe } = await import('./transcribe.js');
+        const { txt } = await import('./transcript.js');
+        const said = await transcribe(file, {
+            language: uploadLanguageSelect.value,
+            on: ({ status: step, got, all, share }) => {
+                status.textContent = step === 'reading' ? `Opening ${file.name}`
+                    : step === 'writing' ? `Writing, ${Math.round(share * 100)}% done`
+                    : got ? `Getting the speech model, ${Math.round(got / 1e6)} of ${Math.round(all / 1e6)} MB. Only the first time.` : 'Getting ready';
+            },
         });
-    };
-    reader.readAsArrayBuffer(file);
-}
-
-function transcribeAudioBuffer(audioBuffer, duration) {
-    // Create a simple Web Speech API transcription for file upload
-    // In production, this would use a proper audio transcription service
-    recordStatus.textContent = 'Transcribing audio file...';
-    state.selectedLanguage = uploadLanguageSelect.value;
-
-    // Simulate transcription (in real app, would use actual audio data)
-    setTimeout(() => {
-        const transcription = 'Audio transcription would appear here with a real service integration.';
-        displayTranscription(transcription, duration);
-        addToHistory(transcription, duration);
-        recordStatus.textContent = 'Press record to start';
-    }, 2000);
+        if (!said.length) throw new Error('silent');
+        const text = txt(said), duration = Math.round(said[said.length - 1].end);
+        state.selectedLanguage = uploadLanguageSelect.value;
+        displayTranscription(text, duration);
+        addToHistory(text, duration);
+        status.textContent = 'Done. Drop another file or click to choose one.';
+    } catch (e) {
+        status.textContent = { unreadable: "This browser can't open that file. Try an MP3, M4A or WAV.", silent: 'That file has no sound in it.' }[e.message]
+            || "The speech model didn't load. Check your connection and try again.";
+    }
+    state.fileRunning = false;
+    fileInput.value = '';
 }
 
 // Transcription display

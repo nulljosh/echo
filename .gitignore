@@ -24,3 +24,5 @@ Voxprint-macOS.app/
 .vercel/
 BundledModels/
 signing/
+node_modules/
+web/shots/

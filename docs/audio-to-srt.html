@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Make an SRT subtitle file from audio or video | Echo</title>
+<meta name="description" content="Drop in a video or its sound and download an SRT or VTT file with the times filled in. Fix the words on the page first. Free, no sign up, nothing uploaded.">
+<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07111d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://echo.jaybulb.com/audio-to-srt">
+<meta name="apple-itunes-app" content="app-id=6782604262">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Echo">
+<meta property="og:title" content="Make an SRT subtitle file from audio or video">
+<meta property="og:description" content="Drop in a video or its sound and download an SRT or VTT file with the times filled in. Fix the words on the page first. Free, no sign up, nothing uploaded.">
+<meta property="og:url" content="https://echo.jaybulb.com/audio-to-srt">
+<meta property="og:image" content="https://echo.jaybulb.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="landing.css?v=6">
+<link rel="stylesheet" href="guide.css?v=1">
+<link rel="modulepreload" href="transcript.js">
+<link rel="modulepreload" href="transcribe.js">
+<script src="tool.js" type="module"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Echo audio to SRT", "url": "https://echo.jaybulb.com/audio-to-srt", "description": "Drop in a video or its sound and download an SRT or VTT file with the times filled in. Fix the words on the page first. Free, no sign up, nothing uploaded.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Needs JavaScript and WebAssembly", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Echo", "item": "https://echo.jaybulb.com/"}, {"@type": "ListItem", "position": 2, "name": "Make an SRT subtitle file from audio or video", "item": "https://echo.jaybulb.com/audio-to-srt"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="nav" aria-label="Site">
+  <nav class="nav-links" aria-label="Main">
+    <a href="/#features">Features</a>
+    <a href="/#guides">Free tools</a>
+    <a href="/app">Web app</a>
+  </nav>
+  <a class="nav-brand" href="/" aria-label="Echo home"><img src="icon.svg" alt="" width="28" height="28"><span>Echo</span></a>
+  <div class="nav-end">
+    <a class="nav-get" href="https://github.com/nulljosh/echo">GitHub</a>
+    <a class="btn btn-solid" href="https://apps.apple.com/app/id6782604262">Get Echo</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="guide-top">
+  <div class="wrap center">
+    <h1>Make an SRT subtitle file from audio or video</h1>
+    <p class="lead">Drop in a video, or just its sound. You get a subtitle file with the times filled in, ready to fix and download. Nothing is uploaded.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="tool" data-show="srt"><noscript>This tool needs JavaScript, because the work happens in your browser.</noscript></div></div>
+
+<article class="guide">
+  <h2>What's in the file</h2>
+  <p>An SRT file is plain text. Each subtitle has a number, a start and end time, and the words. That's all, so you can fix one in the box above or in any text editor.</p>
+  <pre>1
+00:00:00,000 --> 00:00:04,500
+And so, my fellow Americans,
+ask not what your country can do for you,</pre>
+  <p>The numbers are hours, minutes, seconds and thousandths. Keep the blank line between one subtitle and the next, or players will run them together.</p>
+  <h2>Before you publish</h2>
+  <ul>
+    <li><b>Read every line.</b> Names, places and brand names are what it gets wrong most.</li>
+    <li><b>Watch it once with the sound off.</b> You'll spot a line that comes late or leaves too soon.</li>
+    <li><b>Leave the line breaks alone</b> unless one looks odd. Each subtitle is kept to two rows of 42 characters at most, so it fits on a phone.</li>
+  </ul>
+  <h2>Put it on your video</h2>
+  <h3>YouTube</h3>
+  <p>Open the video in YouTube Studio and go to its subtitles. Choose <b>Upload file</b>, then <b>With timing</b>, and pick the SRT.</p>
+  <h3>VLC and most players</h3>
+  <p>Give the subtitle file the same name as the video and keep both in one folder. <b>holiday.mp4</b> picks up <b>holiday.srt</b> by itself.</p>
+  <h3>Your own website</h3>
+  <p>Browsers want VTT, not SRT. Press <b>VTT</b> above, download that one, and add it to the video:</p>
+  <pre>&lt;video controls src="talk.mp4"&gt;
+  &lt;track src="talk.vtt" kind="captions" srclang="en" label="English" default&gt;
+&lt;/video&gt;</pre>
+  <h2>Questions</h2>
+  <h3>How exact are the times?</h3>
+  <p>The model times each phrase, not each word. A long phrase is split into several subtitles and its time is shared out by length, so the odd line can be a little early or late.</p>
+  <h3>Can it put the subtitles into the video?</h3>
+  <p>No, it makes the file. Your video editor or the site you upload to does the rest.</p>
+  <h3>My video is huge. What then?</h3>
+  <p>Export only the sound as M4A or MP3 and use that. The subtitles come out the same, and the browser has far less to open.</p>
+  <h3>Can I get subtitles from something I say?</h3>
+  <p>Yes. Record it in <a href="https://apps.apple.com/app/id6782604262">Echo on iPhone or Mac</a> and export the transcript as SRT, text, Markdown or Word.</p>
+</article>
+
+<h2 class="guides-title">More free tools</h2>
+<nav class="guides" aria-label="More free tools">
+    <a href="/transcribe-audio"><b>Transcribe audio to text without uploading it</b><span>An MP3, an interview, a lecture. The file never leaves your device.</span></a>
+    <a href="/voice-memo-to-text"><b>Turn an iPhone voice memo into text</b><span>Find the transcript Apple made, or make one when it’s missing.</span></a>
+    <a href="/meeting-transcript-without-a-bot"><b>Transcribe a meeting without a bot in the call</b><span>From a recording, live on a Mac, or a phone on the table.</span></a>
+</nav>
+<div class="wrap" style="height:var(--sp-8)"></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand"><img src="icon.svg" alt="" width="40" height="40"><b>Echo</b><p>Say it once. It comes back written.</p></div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="label">Echo</p><a href="https://apps.apple.com/app/id6782604262">App Store</a><a href="/app">Web app</a><a href="/#guides">Free tools</a><a href="/#features">Features</a><a href="/brand">Brand kit</a></div>
+      <div><p class="label">Source</p><a href="https://github.com/nulljosh/echo">GitHub</a><a href="https://github.com/nulljosh/echo/releases">Releases</a><a href="https://github.com/nulljosh/echo/blob/main/docs/WHITEPAPER.md">Whitepaper</a><a href="https://github.com/nulljosh/echo/blob/main/docs/CONTRIBUTING.md#security">Security</a></div>
+      <div><p class="label">More</p><a href="/privacy">Privacy</a><a href="mailto:info@jaybulb.com?subject=Echo">Feedback</a><a href="https://jaybulb.com">More apps</a><a href="#top">Back to top</a></div>
+    </nav>
+  </div>
+  <div class="word-band" aria-hidden="true"><canvas class="word-canvas"></canvas></div>
+  <p class="legal">&copy; 2026 Joshua Trommel &middot; Apache 2.0 &middot; Formerly Notate &middot; <a href="/privacy">Privacy</a></p>
+</footer>
+<script src="footer-band.js?v=2" defer></script>
+</body>
+</html>

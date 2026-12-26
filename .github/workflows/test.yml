@@ -52,6 +52,8 @@ jobs:
       - name: Buy Echo Pro, and its screen, on an iPhone
         run: |
           # iOS 26.2: from 26.3 to 26.5 the simulator ignores test stores outside Xcode (developer.apple.com/forums/thread/826971)
+          # Some Macs start with no simulators ready, and the test then fails before it begins. Wait for the phone.
+          for _ in $(seq 60); do xcrun simctl list devices available | grep -q "iPhone 17 Pro Max" && break; sleep 5; done
           SIM="iPhone 17 Pro Max,OS=26.2"; echo "simulator: $SIM"
           xcodebuild test -scheme VoxprintUITests -only-testing:VoxprintUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -resultBundlePath pro.xcresult -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -8
