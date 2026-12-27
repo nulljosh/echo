@@ -28,7 +28,7 @@ The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice). App
 - [ ] App Store video header (new in iOS 27, autoplays at the top of the product page). Target: iPhone 3.2.0, the next version to send (App Store Connect on 2026-12-22: 3.1.0 is live, 3.2.0 is not sent yet; a live version cannot take new media). Still to do: cut launch/echo-promo.mp4 to Apple's preview spec (the spec is not in this repo), attach it to the 3.2.0 version with `asc`, then check the crop on a real iPhone, since the ASC preview is reportedly off.
 
 - [ ] 3.0.0 on iPhone, Watch and Mac, waiting for review (submitted 2026-10-26). Mac 2.0 and iPhone 2.0 are live. If Apple rejects, read the reason in Resolution Center and fix it.
-- [ ] Before the next submission: update the ASC privacy answers and PrivacyInfo.xcprivacy per docs/APPSTORE.md, and run one real sign up, confirm, sign in, rename and delete with an inbox Joshua owns.
+- [ ] Before the next submission (`PrivacyInfo.xcprivacy` and the review notes in docs/APPSTORE.md are ready): set the privacy answers in App Store Connect per docs/APPSTORE.md, paste in the review notes, and run one real sign up, confirm, sign in, rename and delete with an inbox Joshua owns.
 - [ ] Sign in with Apple: Joshua said yes and the app code is in, with the button hidden (`Account.appleReady`). Account steps left, in order:
   1. In the Apple developer account, enable Sign in with Apple on com.nulljosh.echo.
   2. Regenerate the iOS and Watch profiles, and the Mac one, which shares the bundle ID.

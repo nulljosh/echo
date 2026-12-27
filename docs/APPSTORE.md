@@ -67,7 +67,9 @@ Fixed a model error that could stop the app from loading. Everything is unlocked
 
 ## App Review notes (paste into Review Information)
 ```
-Echo transcribes speech entirely on-device using a Whisper model (WhisperKit). No account or login is required and no data leaves the device, so there are no demo credentials needed.
+Echo transcribes speech entirely on-device using a Whisper model (WhisperKit). The app works fully without an account, so no demo credentials are needed. Audio and transcripts never leave the device.
+
+The account in Settings > Account is optional and keeps a name and email on our server. To delete it, sign in, open Settings > Account and choose Delete Account.
 
 Recording, history and export are free. Echo Pro (Settings, Get Echo Pro) adds audio files, Mac meetings, Clean Up, Summarize and the large model. Customers who had the app before 3.2 keep everything.
 
