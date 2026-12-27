@@ -7,7 +7,7 @@ I kept running into dictation apps that claimed to be private but still sent the
 
 Everything happens locally via WhisperKit and CoreML. No account, no analytics, nothing uploaded, ever. It works with no internet connection once the model is downloaded, which also means it works on a plane or anywhere else offline.
 
-Everything is included in one $0.99 payment: live mic transcription, file transcription, all unlimited, no recurring charge to track.
+Recording is free, with every language, history and export. Echo Pro adds audio files, both sides of a call on the Mac, clean up and summaries, and the most accurate model, for $1.99 a month or $14.99 a year with 3 days free.
 
 Genuinely curious if anyone here has audited on-device ML apps for privacy leaks I might have missed (telemetry, crash reporting, etc).
 

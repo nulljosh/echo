@@ -19,7 +19,7 @@ Skip. Echo is already public on the App Store and Product Hunt, BetaList is pre-
 Use the one-liner and description above. Tag: Productivity, AI, Privacy.
 
 ## SaaSHub
-List under Productivity > Transcription. Note the pricing model in the listing field exactly: one payment of $0.99, everything included, no subscription.
+List under Productivity > Transcription. Note the pricing model in the listing field exactly: free to download, Echo Pro $1.99 a month or $14.99 a year, 3 days free.
 
 ## dev.to
 Build-story angle, since the technical hook is real (on-device Whisper, not a wrapper around an API).
@@ -31,4 +31,4 @@ Draft outline:
 - The core mechanic: `TranscriptionEngine` batches live audio in 2-second windows and only re-decodes the trailing ~8s each tick, so decode time stays flat as a recording grows instead of climbing with it.
 - Model handling: WhisperKit's default cache directory is purgeable by iOS under storage pressure, so after the first download Echo copies the model into Application Support, which iOS won't purge, so later launches load instantly.
 - Model selection is automatic based on device RAM, no picker, because the right model is a device fact, not a preference.
-- Close with pricing: everything included for $0.99 once, no subscriptions, and a link to the GitHub repo since the code is open.
+- Close with pricing: recording is free, Echo Pro is $1.99 a month or $14.99 a year, and a link to the GitHub repo since the code is open.
