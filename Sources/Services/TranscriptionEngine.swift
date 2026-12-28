@@ -130,6 +130,27 @@ class TranscriptionEngine: ObservableObject {
     init() {
         // Leading dashes allowed: on the Mac a bare word is taken as a document to open and the window never shows.
         let args = CommandLine.arguments.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: "-")) }
+        // The website's moving shots: the same screens as the store pictures, filling up as they do in use.
+        if args.contains("UITEST_FILM_LIVE") {
+            isRecording = true
+            Task { await film("So the plan for Thursday is simple. We ship the new build in the morning, design checks the onboarding once more, and the store team gets the screenshots by noon. If anything slips we move it to Friday, but I would rather not. Can someone book the room for two, and remind me to call the printer about the posters.".split(separator: " ").map { $0 + " " }, every: .milliseconds(170)) }
+            return
+        }
+        if args.contains("UITEST_FILM_MEETING") {
+            Task { await film(["You: Can we move the launch to Thursday so design has one more day?", "Them: Thursday works. I'll tell the store team and update the plan tonight.", "You: Great. I'll send the final screenshots by Wednesday noon.", "Them: Do we still want the short video for the website?", "You: Yes, thirty seconds, with captions.", "Them: I'll cut it tomorrow and share it before lunch.", "You: Perfect. What about the release notes?", "Them: Three lines, plain words. I have a draft.", "You: Send it over and I'll read it tonight.", "Them: Done. Talk Thursday."].map { $0 + "\n" }, every: .milliseconds(800)) }
+            return
+        }
+        if args.contains("UITEST_FILM_HISTORY") {
+            let more = [("Lecture notes: the second law, entropy, and why the engine can never be perfect.", 2710.0), ("Grocery list: eggs, coffee, two lemons, bread for Sunday.", 9.0), ("Interview with Sam about the first year of the shop.", 1935.0), ("Voice memo: the chorus goes up on the last line, keep it.", 31.0)]
+            Task {
+                try? await Task.sleep(for: .seconds(5))
+                for e in Self.sampleEntries.reversed() + more.map({ TranscriptionEntry(text: $0.0, duration: $0.1, model: "small") }) {
+                    entries.insert(e, at: 0)
+                    try? await Task.sleep(for: .milliseconds(900))
+                }
+            }
+            return
+        }
         if args.contains("UITEST_RECORDING") {
             entries = Self.sampleEntries
             isRecording = true
@@ -157,6 +178,14 @@ class TranscriptionEngine: ObservableObject {
                 let aside = Self.historyURL.deletingPathExtension().appendingPathExtension("unreadable-\(Int(Date().timeIntervalSince1970)).json")
                 try? FileManager.default.moveItem(at: Self.historyURL, to: aside)
             }
+        }
+    }
+
+    private func film(_ pieces: [String], every: Duration) async {
+        try? await Task.sleep(for: .seconds(5))
+        for piece in pieces {
+            transcribedText += piece
+            try? await Task.sleep(for: every)
         }
     }
 

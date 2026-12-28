@@ -54,6 +54,7 @@ struct ContentView: View {
                 Text(engine.notice ?? "")
             }
             .task {
+                if CommandLine.arguments.contains("UITEST_FILM_HISTORY") { showHistory = true }
                 if CommandLine.arguments.contains("UITEST_PAYWALL") { pro.showingPlans = true } // the App Review image
                 #if os(iOS)
                 WatchBridge.shared.engine = engine

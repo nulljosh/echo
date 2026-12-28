@@ -1,0 +1,40 @@
+# The website's moving shots, filmed from the real app on a simulator. Push the branch "gifs".
+name: film
+on:
+  workflow_dispatch:
+  push:
+    branches: [gifs]
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen webp ffmpeg && xcodegen --quiet
+      - name: Build, run and record
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for r in json.load(sys.stdin)["devices"].values() for d in r if d["name"] == "iPhone 17 Pro"))')
+          xcodebuild build -quiet -scheme Voxprint-iOS -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd CODE_SIGN_IDENTITY=- > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; exit 1; }
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$UDID" "$(ls -d dd/Build/Products/Debug-iphonesimulator/Echo.app)"
+          mkdir -p shots frames
+          for pair in live:UITEST_FILM_LIVE transcript:UITEST_FILM_MEETING history:UITEST_FILM_HISTORY; do
+            name=${pair%:*}
+            xcrun simctl launch "$UDID" com.nulljosh.echo "${pair#*:}"
+            sleep 3
+            xcrun simctl io "$UDID" recordVideo --codec h264 --force "$name.mov" & REC=$!
+            sleep 14
+            kill -INT $REC; wait $REC
+            xcrun simctl terminate "$UDID" com.nulljosh.echo
+            mkdir -p "frames/$name"
+            ffmpeg -v error -i "$name.mov" -vf "fps=8,scale=720:-2,crop=720:979:0:0" "frames/$name/%04d.png"
+            img2webp -loop 0 -d 125 -lossy -q 72 frames/$name/*.png -o "shots/$name.webp"
+            cp "$(ls frames/$name/*.png | tail -1)" "shots/$name-last.png"
+          done
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
