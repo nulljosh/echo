@@ -36,6 +36,32 @@ final class ExportTests: XCTestCase {
         XCTAssertTrue(String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self).contains("<w:b/></w:rPr><w:t xml:space=\"preserve\">You: </w:t>"))
     }
 
+    /// The save panel starts with the transcript's title when it has one, else "Echo" and the day it was made.
+    /// Either way the name holds nothing a Mac, a PC or a shared drive would refuse.
+    func testExportFileName() {
+        var e = TranscriptionEntry(text: "hello", duration: 1, model: "tiny")
+        let dated = Exporter.fileName(e, as: .text)
+        XCTAssertTrue(dated.hasPrefix("Echo ") && dated.hasSuffix(".txt"), dated)
+        XCTAssertGreaterThan(dated.count, "Echo .txt".count, "the date is in it")
+        XCTAssertNil(dated.rangeOfCharacter(from: CharacterSet(charactersIn: "/\\:")), dated)
+        e.title = "Ward interview 3"
+        XCTAssertEqual(Exporter.fileName(e, as: .text), "Ward interview 3.txt")
+        XCTAssertEqual(Exporter.fileName(e, as: .markdown), "Ward interview 3.md")
+        XCTAssertEqual(Exporter.fileName(e, as: .subtitles), "Ward interview 3.srt")
+        XCTAssertEqual(Exporter.fileName(e, as: .word), "Ward interview 3.docx")
+        e.title = "Nights: ward 4/5\\6, who said \"no\"?"
+        XCTAssertEqual(Exporter.fileName(e, as: .word), "Nights ward 4 5 6, who said no.docx")
+        e.title = ".hidden"
+        XCTAssertEqual(Exporter.fileName(e, as: .text), "hidden.txt")
+        e.title = " ./: "
+        XCTAssertEqual(Exporter.fileName(e, as: .text), dated, "nothing left to name it by")
+        e.title = String(repeating: "a long title ", count: 40)
+        let long = Exporter.fileName(e, as: .word)
+        XCTAssertLessThanOrEqual(long.utf8.count, 255, "a longer name does not save")
+        XCTAssertTrue(long.hasPrefix("a long title a long title") && long.hasSuffix(".docx"), long)
+        XCTAssertFalse(long.contains(" .docx"), long)
+    }
+
     /// The Mac hot key registers at launch and a real Carbon hot-key event reaches Echo. The recorder is swapped out so the mic stays off.
     func testDictationHotKey() {
         XCTAssertEqual(HotKey.status, noErr, "Control-Shift-Space is held by another app")

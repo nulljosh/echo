@@ -53,6 +53,12 @@ class TranscriptionEngine: ObservableObject {
         didSet { TranscriptionEngine.settings.set(customWords, forKey: "notate.customWords") }
     }
     @Published var entries: [TranscriptionEntry] = []
+    /// The history entry the transcript on screen belongs to: the one just made, or one opened from History.
+    /// Two entries can say the same words, so the words alone cannot tell them apart.
+    var currentID: UUID?
+    /// Stops still at work. `isRecording` turns false the moment Stop is pressed, but the last words and the history
+    /// entry come after the final pass. A count, since a new recording can start and stop before an older stop is done.
+    @Published var finishing = 0
     @Published var detectedLanguage: String?
     @Published var isUnusualLanguage = false
 
@@ -111,8 +117,12 @@ class TranscriptionEngine: ObservableObject {
     static let commitAfterSamples = 16_000 * 15
 
     static let historyURL: URL = {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("echo-history.json")
+        // Under XCTest history is its own file, as the settings are their own suite: a test that adds or renames an
+        // entry must never rewrite the transcripts kept on this Mac.
+        let folder = NSClassFromString("XCTestCase") == nil
+            ? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            : FileManager.default.temporaryDirectory
+        return folder.appendingPathComponent("echo-history.json")
     }()
 
     static let modelCacheURL: URL = {
@@ -186,11 +196,22 @@ class TranscriptionEngine: ObservableObject {
     }
 
 
+    /// Where the transcript on screen sits in history: the entry it was made as or opened from while that still says
+    /// these words, else the newest entry that does. Nil when it was never saved.
+    var currentIndex: Int? {
+        guard !transcribedText.isEmpty else { return nil }
+        return entries.firstIndex { $0.id == currentID && $0.text == transcribedText } ?? entries.firstIndex { $0.text == transcribedText }
+    }
+
     /// The history entry for the transcript on screen, or a fresh one when it was never saved.
     var currentEntry: TranscriptionEntry? {
         guard !transcribedText.isEmpty else { return nil }
-        return entries.first { $0.text == transcribedText } ?? TranscriptionEntry(text: transcribedText, duration: 0, model: activeModel)
+        return currentIndex.map { entries[$0] } ?? TranscriptionEntry(text: transcribedText, duration: 0, model: activeModel)
     }
+
+    /// Whether a transcript from History may take the screen. Never over a recording, the last pass after Stop, a file
+    /// being transcribed, or Clean Up and Summarize at work: each of them writes to the screen when it ends.
+    var canOpen: Bool { !isRecording && finishing == 0 && !isTranscribing && !isCleaning && !isSummarizing }
 
     /// Strips Whisper's timestamp and special tokens from segment text.
     static func clean(_ text: String) -> String {
@@ -206,6 +227,7 @@ class TranscriptionEngine: ObservableObject {
 
     func addEntry(_ entry: TranscriptionEntry) {
         entries.insert(entry, at: 0) // every transcript is kept, no cap
+        currentID = entry.id // a new transcript is the one on screen, whatever was opened before
         saveHistory()
     }
 

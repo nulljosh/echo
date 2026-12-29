@@ -20,6 +20,9 @@ struct TranscriptionEntry: Identifiable, Codable {
     var lines: [TimedLine]?
     /// Rough notes typed during a meeting. The summary is built around them.
     var notes: String?
+    /// A name the person gave it in History. It also names the file when the transcript is exported.
+    /// Older entries have none, and history saved before titles has no such field.
+    var title: String?
 
     init(text: String, duration: TimeInterval, model: String) {
         self.id = UUID()
@@ -27,6 +30,12 @@ struct TranscriptionEntry: Identifiable, Codable {
         self.date = Date()
         self.duration = duration
         self.model = model
+    }
+
+    /// A typed title as it is kept: one line, no spaces at the ends, and nil when nothing is left.
+    static func title(from typed: String) -> String? {
+        let line = typed.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        return line.isEmpty ? nil : line
     }
 
     var formattedDate: String {

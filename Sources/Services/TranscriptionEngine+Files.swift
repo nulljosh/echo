@@ -42,7 +42,7 @@ extension TranscriptionEngine {
             transcribedText = text
             if !text.isEmpty {
                 var entry = TranscriptionEntry(text: text, duration: duration, model: selectedModel)
-                let lines = timedLines(results.flatMap(\.segments), offset: 0)
+                let lines = fileLines(results.flatMap(\.segments))
                 entry.lines = lines.isEmpty ? nil : lines
                 addEntry(entry)
             }
@@ -73,11 +73,13 @@ extension TranscriptionEngine {
     func cleanUp() async {
         let original = transcribedText
         guard !original.isEmpty, !isCleaning, !isRecording, !isTranscribing else { return }
+        // Its entry by id, taken before the wait: history can grow meanwhile (a Watch recording lands at the top).
+        let id = currentIndex.map { entries[$0].id }
         isCleaning = true
         defer { isCleaning = false }
         guard let cleaned = try? await Cleanup.clean(original), cleaned != original else { return }
         transcribedText = cleaned
-        if let i = entries.firstIndex(where: { $0.text == original }) {
+        if let id, let i = entries.firstIndex(where: { $0.id == id }) {
             entries[i].text = cleaned  // same entry, same date
             saveHistory()
         }
@@ -87,13 +89,13 @@ extension TranscriptionEngine {
     func summarize() async {
         let text = transcribedText
         guard !text.isEmpty, !isSummarizing, !isRecording, !isTranscribing else { return }
-        if let i = entries.firstIndex(where: { $0.text == text }), let saved = entries[i].summary { summary = saved; return }
+        let saved = currentIndex.map { entries[$0] }
+        if let summary = saved?.summary { self.summary = summary; return }
         isSummarizing = true
         defer { isSummarizing = false }
-        let notes = entries.first { $0.text == text }?.notes
-        guard let result = try? await Summarizer.summarize(text, notes: notes) else { return }
+        guard let result = try? await Summarizer.summarize(text, notes: saved?.notes) else { return }
         summary = result
-        if let i = entries.firstIndex(where: { $0.text == text }) {
+        if let id = saved?.id, let i = entries.firstIndex(where: { $0.id == id }) {
             entries[i].summary = result
             saveHistory()
         }
@@ -108,9 +110,34 @@ extension TranscriptionEngine {
         #endif
     }
 
+    // MARK: - History
+
+    /// Puts a transcript from History back on screen, so it can be shared, exported, cleaned up, summarized or have its
+    /// names hidden like a fresh one. Nothing is copied and nothing is added to history: the screen shows the saved
+    /// entry, found again by its id, with its timed lines, summary, notes and title.
+    /// False, and nothing changes, while `canOpen` is false or when the entry is no longer in history.
+    @discardableResult
+    func open(_ entry: TranscriptionEntry) -> Bool {
+        guard canOpen, let saved = entries.first(where: { $0.id == entry.id }), !saved.text.isEmpty else { return false }
+        transcribedText = saved.text
+        currentID = saved.id
+        // The language badge belongs to the last recording, not to this transcript.
+        detectedLanguage = nil
+        isUnusualLanguage = false
+        return true
+    }
+
+    /// Gives a transcript in History a title, or takes it off when the title is blank. Free, like the rest of History.
+    func rename(_ entry: TranscriptionEntry, to title: String) {
+        guard let i = entries.firstIndex(where: { $0.id == entry.id }) else { return }
+        let kept = TranscriptionEntry.title(from: title)
+        guard entries[i].title != kept else { return }
+        entries[i].title = kept
+        saveHistory()
+    }
+
     func deleteEntry(_ entry: TranscriptionEntry) {
         entries.removeAll { $0.id == entry.id }
         saveHistory()
     }
-
 }

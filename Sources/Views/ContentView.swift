@@ -50,7 +50,7 @@ struct ContentView: View {
                 isPresented: Binding(get: { exportFormat != nil }, set: { if !$0 { exportFormat = nil } }),
                 document: ExportFile(data: engine.currentEntry.map { Exporter.data($0, as: exportFormat ?? .text) } ?? Data()),
                 contentType: (exportFormat ?? .text).contentType,
-                defaultFilename: "Echo \(Date().formatted(date: .abbreviated, time: .omitted)).\((exportFormat ?? .text).fileExtension)"
+                defaultFilename: engine.currentEntry.map { Exporter.fileName($0, as: exportFormat ?? .text) } ?? "Echo"
             ) { _ in exportFormat = nil }
             .sheet(item: Binding(get: { engine.summary.map(SummaryBox.init) }, set: { if $0 == nil { engine.summary = nil } })) { box in
                 SummaryView(summary: box.summary)
@@ -184,7 +184,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showHistory) {
             NavigationStack {
-                HistoryView(entries: engine.entries, onDelete: engine.deleteEntry, speech: speech)
+                // Opening closes the sheet, so the transcript is there to read. It stays up when the entry could not open.
+                HistoryView(entries: engine.entries, canOpen: canOpen, onOpen: { if engine.open($0) { showHistory = false } },
+                            onRename: { engine.rename($0, to: $1) }, onDelete: engine.deleteEntry, speech: speech)
                     .navigationTitle("History")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showHistory = false } } }
@@ -195,7 +197,8 @@ struct ContentView: View {
     #else
     private var layout: some View {
         NavigationSplitView(columnVisibility: $columns) {
-            HistoryView(entries: engine.entries, onDelete: engine.deleteEntry, speech: speech)
+            HistoryView(entries: engine.entries, canOpen: canOpen, onOpen: { _ = engine.open($0) },
+                        onRename: { engine.rename($0, to: $1) }, onDelete: engine.deleteEntry, speech: speech)
                 .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
         } detail: {
             transcript
@@ -306,6 +309,9 @@ struct ContentView: View {
     }
 
     private var busy: Bool { engine.isRecording || importing || engine.isCleaning || engine.isSummarizing }
+
+    /// A transcript from History may take the screen only while nothing else is writing to it.
+    private var canOpen: Bool { engine.canOpen && !importing }
 
     @ViewBuilder
     private var shareItems: some View {

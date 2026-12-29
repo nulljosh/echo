@@ -109,6 +109,25 @@ final class HiddenNamesDraftTests: XCTestCase {
         XCTAssertNotEqual(d.fileName(for: .text), d.keyFileName)
     }
 
+    /// A title is typed by the person and can hold a name, and nothing looks for names in it. So it never leaves with
+    /// a hidden transcript: not in the copy the exports are made from, and not in either file name.
+    func testTitleStaysBehind() {
+        var entry = TranscriptionEntry(text: interview, duration: 9, model: "tiny")
+        entry.title = "Maria Lopez, second interview"
+        XCTAssertEqual(Exporter.fileName(entry, as: .word), "Maria Lopez, second interview.docx", "the plain export is named by it")
+        let found = HiddenNames.group([(.person, "Maria Lopez"), (.place, "Halifax"), (.contact, "902-555-0142")])
+        let d = HiddenNames.Draft(entry, items: found)
+        XCTAssertNil(d.hidden.title)
+        XCTAssertEqual(d.entry.title, "Maria Lopez, second interview", "the transcript in History keeps its title")
+        for name in [d.fileName(for: .word), d.keyFileName] {
+            XCTAssertTrue(name.hasPrefix("Echo "), name)
+            XCTAssertFalse(name.contains("Maria") || name.contains("Lopez") || name.contains("interview"), name)
+        }
+        for format in Exporter.Format.allCases {
+            XCTAssertFalse(String(decoding: d.data(as: format), as: UTF8.self).contains("second interview"), format.rawValue)
+        }
+    }
+
     /// Stand-ins are found whole, the longer one first, and a transcript with none comes back in one piece.
     func testMarking() {
         let pieces = HiddenNames.marking(["[A]", "[A B]", "[A]"], in: "[A B] met [A].")

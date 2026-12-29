@@ -206,8 +206,10 @@ extension TranscriptionEntry {
     }
 
     /// A copy with the names hidden in every part of it. The one in History is never touched.
+    /// The title is left behind: the person typed it, it can hold a name, and nothing looked for names in it.
     func hiding(_ items: [HiddenNames.Item]) -> TranscriptionEntry {
         var copy = self
+        copy.title = nil
         copy.text = HiddenNames.hide(items, in: text)
         copy.summary = summary.map {
             TranscriptSummary(summary: HiddenNames.hide(items, in: $0.summary), actionItems: $0.actionItems.map { HiddenNames.hide(items, in: $0) })

@@ -65,6 +65,7 @@ extension HiddenNames {
         }
 
         /// Two files with names that tell them apart: the transcript to share and the key to keep.
+        /// Named by the date, never by the transcript's title: a title can hold a name.
         func fileName(for format: Exporter.Format) -> String { "\(stem) names hidden.\(format.fileExtension)" }
         var keyFileName: String { "\(stem) key.txt" }
         private var stem: String { "Echo \(entry.date.formatted(date: .abbreviated, time: .omitted))" }
