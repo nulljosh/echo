@@ -185,8 +185,10 @@ final class RecordingStore: NSObject, ObservableObject {
     // MARK: - Persistence
 
     private func load() {
-        guard let data = try? Data(contentsOf: Self.manifestURL),
-              let decoded = try? JSONDecoder().decode([RecordingEntry].self, from: data) else {
+        guard let data = try? Data(contentsOf: Self.manifestURL) else { return }
+        guard let decoded = try? JSONDecoder().decode([RecordingEntry].self, from: data) else {
+            // Keep a copy of a file we cannot read, so the next save cannot destroy it.
+            try? FileManager.default.copyItem(at: Self.manifestURL, to: Self.manifestURL.appendingPathExtension("unreadable-\(Int(Date().timeIntervalSince1970))"))
             return
         }
         entries = decoded
