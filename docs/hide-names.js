@@ -157,11 +157,11 @@ function fill(text, called, say = STAYS) {
 
 async function open(f) {
   if (!f) return;
+  file.value = ''; // so the same file can be chosen again
   const plainText = f.type.startsWith('text/') || /\.(txt|text|md|srt|vtt|csv)$/i.test(f.name);
   if (!plainText) return fill(box.value, name, 'That is not a plain text file. Open the document, copy the text and paste it here.');
   if (f.size > 1e7) return fill(box.value, name, 'That file is over 10 MB. Split it in two first.');
   fill(await f.text(), f.name.replace(/\.[^.]+$/, ''));
-  file.value = '';
 }
 
 const state = (target) => { const li = target.closest('.names-row'); return li ? [rows[li.dataset.i], li] : []; };

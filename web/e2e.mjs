@@ -117,6 +117,16 @@ check((await fetch(`${BASE}/nothing-here`)).status === 404, 'a made-up address i
   await row('Brown').locator('[data-do=caps]').check();
   check((await view.textContent()).endsWith('Dr. Person 1, and the brown dog agreed.'), 'and any other name can be told to do the same');
 
+  // A text file opens in the box and gives the download its name. Anything else is turned away, and the text stays.
+  await page.click('[data-do=clear]');
+  await page.setInputFiles('.tool input[type=file]', { name: 'interview 3.txt', mimeType: 'text/plain', buffer: Buffer.from('Anna: Hello.\nAnna: My name is Anna Kowalski.') });
+  await page.waitForFunction(() => document.querySelector('#names-text').value.length > 0, null, { timeout: 30000 }).catch(() => {});
+  const [opened] = await saved();
+  await page.setInputFiles('.tool input[type=file]', { name: 'interview 3.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK, not text') });
+  await page.waitForFunction(() => /not a plain text file/.test(document.querySelector('[data-say=in]').textContent), null, { timeout: 30000 }).catch(() => {});
+  check(opened === 'interview 3-names-hidden.txt' && (await view.textContent()) === 'Person 1: Hello.\nPerson 1: My name is Person 1.' && (await page.inputValue('#names-text')) === 'Anna: Hello.\nAnna: My name is Anna Kowalski.',
+    `a text file opens and names the download, and a Word file is turned away with the text left alone: ${opened} | ${await view.textContent()} | ${await page.textContent('[data-say=in]')}`);
+
   // Pasted markup is only ever text: in the box, in the list, as a stand-in, in the preview and in the key
   await page.click('[data-do=clear]');
   await page.fill('#names-text', '<img src=x onerror="window.pwned=1"> My name is <b>Bold</b> Smith. Dr. <script>window.pwned=2</script> said <a href="javascript:window.pwned=3">hi</a> to Bold.');
