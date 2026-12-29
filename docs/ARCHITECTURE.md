@@ -26,6 +26,8 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `Sources/Services/AppleSpeech.swift` | Apple SpeechAnalyzer on iOS 26 and macOS 26: installs the language model, live sessions and files |
 | `Sources/Services/Cleanup.swift` | Apple Foundation Models: clean up and summary, on device |
 | `Sources/Services/Exporter.swift` | Text, Markdown and SRT export |
+| `Sources/Services/HiddenNames.swift` | Hide Names: finds people, places, organizations, phone numbers and emails on the device and swaps in stand-ins. It can miss names |
+| `Sources/Services/HiddenNamesDraft.swift` | What the Hide Names screen holds: the two lists, a name added by hand, the preview, the export and the key |
 | `Sources/Services/Intents.swift` | Shortcuts and the Action button: start recording, transcribe audio |
 | `Sources/Services/Account.swift` | The optional account on jaybulb-api: sign up, sign in, reset, rename, delete; refresh token in the Keychain |
 | `Sources/Services/SpeechManager.swift` | Reads a transcript aloud with the chosen system voice |
@@ -36,6 +38,7 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `Sources/Views/SettingsView.swift` | One Form: appearance, voice, language, custom words, model |
 | `Sources/Views/AccountView.swift` | Settings > Account: sign in or create, forgot password, profile, sign out, delete |
 | `Sources/Views/SummaryView.swift` | Summary and action items sheet |
+| `Sources/Views/HideNamesView.swift` | Hide Names (Pro, from More): a switch and a stand-in for each name, the unsure list, the preview, export, and the key kept apart |
 | `Sources/Views/WaveformBarsView.swift` | Five bars driven by the mic level |
 | `Sources/Views/EchoFont.swift` | `Font.echo`, the system font |
 | `Keyboard/` | The Echo keyboard: a dictate key that opens Echo to record, plus space, delete, return and globe. Never touches the mic |
@@ -45,6 +48,7 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `Tests/BenchmarkTests.swift` | Opt-in benchmark of every engine (load, speed, word error rate) and the WER check |
 | `Tests/AccountTests.swift` | Account errors read as plain sentences |
 | `Tests/DictationBridgeTests.swift` | The keyboard handoff: text arrives once, state round-trips, a Darwin signal lands |
+| `Tests/HiddenNamesTests.swift`, `Tests/HiddenNamesDraftTests.swift` | Hide Names: one stand-in per person, whole words only, every part of an export, and the screen's lists, added names, preview and key |
 | `Tests/AppleSpeechTests.swift` | Apple first: when it runs, real speech through the live session and the engine, a stop while starting, and files |
 | `UITests/`, `UITests-mac/` | App Store screenshots from mock data (`UITEST_*` launch flags) |
 | `scripts/update_screenshots.sh` | Runs the iPhone screenshot test and copies the set into `screenshots/appstore` |

@@ -149,6 +149,11 @@ class TranscriptionEngine: ObservableObject {
             entries = Self.sampleEntries
             return
         }
+        if args.contains("UITEST_HIDE_NAMES") { // ContentView opens Hide Names on it
+            entries = Self.sampleEntries
+            transcribedText = HiddenNames.sample
+            return
+        }
         if let data = try? Data(contentsOf: Self.historyURL) {
             if let saved = try? JSONDecoder().decode([TranscriptionEntry].self, from: data) {
                 entries = saved

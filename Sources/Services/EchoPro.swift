@@ -1,8 +1,8 @@
 import StoreKit
 import SwiftUI
 
-/// Echo Pro: audio files, Mac meetings, Clean Up and Summarize, and the large model. Recording, history, copy, share
-/// and every export stay free. No account and no server: the App Store on this device is the only thing asked.
+/// Echo Pro: audio files, Mac meetings, Clean Up and Summarize, Hide Names, and the large model. Recording, history,
+/// copy, share and every plain export stay free. No account and no server: the App Store on this device is the only thing asked.
 @MainActor
 final class EchoPro: ObservableObject {
     static let shared = EchoPro()
@@ -73,6 +73,7 @@ struct EchoProView: View {
                     Label("Transcribe audio files", systemImage: "doc")
                     Label("Hear both sides of a call on the Mac", systemImage: "person.2.wave.2")
                     Label("Clean up and summarize, on device", systemImage: "wand.and.stars")
+                    Label("Hide names before you share. Echo can miss some, so read the result", systemImage: "eye.slash")
                     Label("The large model, the most accurate", systemImage: "checkmark.seal")
                 }
                 Text("Recording, history and export are free.")
@@ -116,7 +117,7 @@ struct EchoProSection: View {
             }
         } footer: {
             Text(pro.isEarly ? "You had Echo before it had plans, so you keep everything."
-                 : "Audio files, Mac meetings, summaries and the large model. Recording, history and export are free.")
+                 : "Audio files, Mac meetings, summaries, Hide Names and the large model. Recording, history and export are free.")
         }
     }
 }

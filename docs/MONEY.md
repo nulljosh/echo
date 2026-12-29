@@ -4,7 +4,7 @@ How Echo makes money. The company plan is `REVENUE.md` in the Code root; the led
 
 ## Price and rail
 
-Free on the App Store since 2026-12-18 (ASC 6782604262; it was $0.99 before), one download for iPhone and Mac. Echo Pro comes in 3.2 at $1.99 a month or $14.99 a year, 3 days free, through the App Store only. Joshua's call for every app, 2026-12-17. Recording, history, copy, share, export and the keyboard are free. Pro is audio files, Mac meetings, Clean Up, Summarize and the large model (`Sources/Services/EchoPro.swift`).
+Free on the App Store since 2026-12-18 (ASC 6782604262; it was $0.99 before), one download for iPhone and Mac. Echo Pro comes in 3.2 at $1.99 a month or $14.99 a year, 3 days free, through the App Store only. Joshua's call for every app, 2026-12-17. Recording, history, copy, share, export and the keyboard are free. Pro is audio files, Mac meetings, Clean Up, Summarize and the large model (`Sources/Services/EchoPro.swift`). Hide Names is built as a Pro feature too and is not in the App Store app yet: it swaps the names in a transcript for stand-ins before it is shared, on the device. It can miss names, so the person reads the result first, and nothing we write may call the result anonymous.
 
 Anyone who got Echo before 3.2 keeps everything, paid or free: the code goes by the version they first got, and 3.1 was offered with everything included. So every free download until 3.2 is live is someone who never needs Pro.
 

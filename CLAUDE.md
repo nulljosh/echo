@@ -9,7 +9,7 @@ Renamed Echo → Voxprint 2026-07-29, Voxprint → Notate 2026-09-21, Notate →
 
 ## Money
 
-Free with Echo Pro from 3.2: `Sources/Services/EchoPro.swift` is the one gate, `docs/MONEY.md` has the price and the release order. Ask `EchoPro.shared.allows()` before a Pro feature; never gate recording, history or export. Anyone from before 3.2 keeps everything (`hadEchoBefore`). The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
+Free with Echo Pro from 3.2: `Sources/Services/EchoPro.swift` is the one gate, `docs/MONEY.md` has the price and the release order. Ask `EchoPro.shared.allows()` before a Pro feature; never gate recording, history or export. Hide Names is Pro: More asks `allows()` before it opens, and the plain exports in Share stay free. Anyone from before 3.2 keeps everything (`hadEchoBefore`). The old IAP `com.nulljosh.echo.unlock` still exists in ASC, unused.
 
 ## Structure
 
@@ -17,9 +17,10 @@ Free with Echo Pro from 3.2: `Sources/Services/EchoPro.swift` is the one gate, `
 Sources/
   iOS/ macOS/   VoxprintApp.swift, Info.plist, Assets.xcassets (WhatsNewSheet is iOS)
   Models/       TranscriptionEntry
-  Services/     TranscriptionEngine (+Models, +Live, +Apple, +Files), AppleSpeech, AudioCapture, Account, SpeechManager
+  Services/     TranscriptionEngine (+Models, +Live, +Apple, +Files), AppleSpeech, AudioCapture, Account, SpeechManager,
+                HiddenNames (+Draft)
   Views/        ContentView, RecordButton, TranscriptionView, WaveformBarsView,
-                HistoryView, SettingsView
+                HistoryView, SettingsView, HideNamesView
 Tests/          unit tests + ModelRecoveryTests (the end-to-end gate)
 UITests/        fastlane snapshot screenshots
 Keyboard/       the Echo keyboard extension (v3.0), see DictationBridge
@@ -39,6 +40,8 @@ Since 1.4.2 the app ships tiny and small inside (base stopped shipping in 2.5: s
 **Keyboard** (v3.0): iOS keeps keyboards off the microphone, so `Keyboard/` never records. Its dictate key opens `com.nulljosh.echo://dictate`; ContentView starts recording with a `.playAndRecord` session and the `audio` background mode keeps it going while the person goes back. The keyboard posts stop through `DictationBridge` (Darwin notifications, with the state and text in the shared Keychain group `QMM486NPYC.com.nulljosh.echo.shared`, which needs no App Group: Apple refused the App Group on the Universal Purchase ID with a 409), `stopRecording` publishes the text, and the keyboard types it at the cursor. Space, delete, return and globe keep it a real keyboard without Full Access (guideline 4.4.1). Never link WhisperKit into the extension.
 
 **Mac hot key** (3.1): `HotKey` in `Sources/macOS/VoxprintApp.swift` registers Control-Shift-Space with Carbon (sandbox-safe, no Accessibility prompt; not Control-Option-Space, macOS uses it for input sources). First press records (Tink), second stops and copies the text to the clipboard (Pop) through `copyToClipboard`. If nothing was heard the clipboard is left alone and there is no Pop. With the window closed nothing is listening (`HotKey.isLive` is false), so the press sets `IntentInbox.pendingStart` and relaunches Echo's own bundle, a reopen that brings a window back already recording. `testDictationHotKey` sends a real Carbon event with the recorder swapped out. Export also writes Word: `Exporter.docx` is a stored zip, no dependency.
+
+**Hide Names** (Pro, not in the App Store app yet): for people who interview others and must take the names out before they share a transcript. `HiddenNames.find` runs Apple's name tagger and data detectors on the device and gives back people, places, organizations, phone numbers and emails, one stand-in per person (`[Person 1]`), plus a second list of words that are only written like names, which stay unless switched on. `HiddenNames.Draft` is what the screen holds: the switches, a name added by hand, the preview and the key. `HideNamesView` opens from More for the transcript on screen. Its preview is the export in the chosen format, so what is read is what Export saves, and `entry.hiding(items)` covers the text, the summary and the subtitle lines. The key (who each stand-in is) is its own copy and its own file, never inside an export, and Copy Key stays off Universal Clipboard. The transcript in History is never changed and nothing is sent anywhere. Echo can miss names and the screen says so: never write that a transcript is anonymous, never claim an ethics board or a privacy law approves it, and always say the person must read the result. `UITEST_HIDE_NAMES` opens the screen on `HiddenNames.sample` for a picture (`PaywallTests.testHideNamesScreen`).
 
 **SettingsView**: one Form. Appearance, speak-back voice, language (own page on iOS, every Whisper language), custom words, model and its status. The model list sits one level down on purpose. Users should not need it.
 

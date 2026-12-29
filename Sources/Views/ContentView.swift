@@ -17,6 +17,8 @@ struct ContentView: View {
     @State private var importing = false
     @State private var isDropTargeted = false
     @State private var exportFormat: Exporter.Format?
+    /// The transcript the Hide Names screen is open on.
+    @State private var hidingNames: TranscriptionEntry?
     #if os(macOS)
     @State private var columns: NavigationSplitViewVisibility = .detailOnly // History starts tucked away; the toolbar button opens it
     #endif
@@ -33,7 +35,7 @@ struct ContentView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(2))
             // not over a new recording, a sheet or the plans
-            guard !engine.isRecording, !engine.isTranscribing, !showSettings, !pro.showingPlans, engine.summary == nil else { return }
+            guard !engine.isRecording, !engine.isTranscribing, !showSettings, !pro.showingPlans, engine.summary == nil, hidingNames == nil else { return }
             settings.set(version, forKey: RatingPrompt.askedKey)
             requestReview()
         }
@@ -68,6 +70,7 @@ struct ContentView: View {
                 )
             }
             .sheet(isPresented: $pro.showingPlans) { EchoProView(pro: pro) }
+            .sheet(item: $hidingNames) { HideNamesView(entry: $0) }
             .alert("Echo", isPresented: Binding(get: { engine.notice != nil }, set: { if !$0 { engine.notice = nil } })) {
                 Button("OK") {}
             } message: {
@@ -75,6 +78,8 @@ struct ContentView: View {
             }
             .task {
                 if CommandLine.arguments.contains("UITEST_PAYWALL") { pro.showingPlans = true } // the App Review image
+                // The picture of Hide Names, on the made-up interview the engine starts with for this flag.
+                if CommandLine.arguments.contains(where: { $0.hasSuffix("UITEST_HIDE_NAMES") }) { hidingNames = engine.currentEntry }
                 #if os(iOS)
                 WatchBridge.shared.engine = engine
                 // A dictation the app never finished (it was killed while listening) must not leave the keyboard stuck.
@@ -334,6 +339,9 @@ struct ContentView: View {
                 : Label("Read Aloud", systemImage: "speaker.wave.2")
         }
         .disabled(empty)
+        // Pro, like Clean Up. The plain exports in Share stay free.
+        Button { Task { if await pro.allows() { hidingNames = engine.currentEntry } } } label: { Label("Hide Names", systemImage: "eye.slash") }
+            .disabled(empty || busy)
         Divider()
         Button { showFilePicker = true } label: { Label("Transcribe a File", systemImage: "doc") }
             .disabled(engine.modelState != .ready || busy)

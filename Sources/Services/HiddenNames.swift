@@ -18,6 +18,13 @@ enum HiddenNames {
         var standIn: String
         var isHidden = true
         var id: String { names[0] }
+
+        /// The stand-in as the transcript and the key write it. Brackets show that something was replaced, as data
+        /// archives ask for. A stand-in left blank still says that something was taken out.
+        var shown: String {
+            let written = standIn.trimmingCharacters(in: .whitespacesAndNewlines)
+            return "[\(written.isEmpty ? "removed" : written)]"
+        }
     }
 
     // MARK: - Finding
@@ -124,9 +131,7 @@ enum HiddenNames {
     static func pieces(_ text: String, hiding items: [Item]) -> [(text: String, isStandIn: Bool)] {
         var standIns: [String: String] = [:]
         for item in items where item.isHidden {
-            let standIn = item.standIn.trimmingCharacters(in: .whitespacesAndNewlines)
-            // Brackets show that something was replaced, as data archives ask for.
-            for name in item.names where standIns[name] == nil { standIns[name] = "[\(standIn.isEmpty ? "removed" : standIn)]" }
+            for name in item.names where standIns[name] == nil { standIns[name] = item.shown }
         }
         guard !standIns.isEmpty, let found = regex(Array(standIns.keys)) else { return [(text, false)] }
         var out: [(text: String, isStandIn: Bool)] = [], from = text.startIndex
@@ -154,7 +159,7 @@ enum HiddenNames {
     /// Who is who, for the person's own records. Never part of the shared transcript.
     static func key(_ items: [Item]) -> String {
         "Key to the stand-ins. Keep it apart from the transcript.\n\n"
-            + items.filter(\.isHidden).map { "[\($0.standIn)] = \($0.names.joined(separator: ", "))" }.joined(separator: "\n") + "\n"
+            + items.filter(\.isHidden).map { "\($0.shown) = \($0.names.joined(separator: ", "))" }.joined(separator: "\n") + "\n"
     }
 
     // MARK: - Words

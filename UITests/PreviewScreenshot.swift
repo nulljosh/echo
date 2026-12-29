@@ -55,5 +55,10 @@ final class PreviewScreenshot: XCTestCase {
         app = launch(extraArgs: ["UITEST_RECORDING"])
         sleep(3)
         snapshot("5-live-recording")
+        app.terminate()
+
+        app = launch(extraArgs: ["UITEST_HIDE_NAMES"])
+        sleep(8) // the screen opens, then the search takes a moment
+        snapshot("7-hide-names") // QA only, not in the App Store set
     }
 }
