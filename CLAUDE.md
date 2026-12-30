@@ -72,7 +72,7 @@ Ship gotchas, all seen for real:
 
 ## Store pictures
 
-`.github/workflows/shots.yml` takes the raw screens (or take them on a local simulator with the same launch flags), `swift scripts/store_shots.swift <raw> screenshots` adds the captions, `python3 scripts/header.py` draws the banner in `brand/header/`. Settings opens slowly in a simulator, so wait 25 seconds or its picture repeats the transcript. Mac pictures need a Retina screen and Echo in front.
+`.github/workflows/shots.yml` takes the raw screens (or take them on a local simulator with the same launch flags), `swift scripts/store_shots.swift <raw> screenshots` adds the captions, `python3 scripts/header.py` draws the banner in `brand/header/`. Settings opens slowly in a simulator, so wait 25 seconds or its picture repeats the transcript. Bring Echo to the front for Mac pictures; on a non-Retina screen shrink them to 1440x900.
 
 ## Landing
 

@@ -7,7 +7,7 @@ History lives in git log. This file only holds what is still open. Repo versions
 The store name goes to Echo Transcribe on 3.2.1 (Joshua's choice; Apple had refused "Echo" and "Calliope" on 2026-11-01). On 2026-12-30 the live listing said Echo: Offline Transcription, and the name was locked while Mac 3.2.0 was in review. The in-app and brand name stays Echo.
 
 - [ ] When Mac 3.2.0 clears review: `asc apps rename --app 6782604262 --app-info <editable id> --locale en-US --name "Echo Transcribe"`, read it back 3 times.
-- [ ] Build and send iPhone 3.2.1 (new icon, pictures and banner are on the draft). Then Mac 3.2.1 with new Mac pictures, and a Watch picture that says Echo, not Notate.
+- [ ] Build and send iPhone 3.2.1 (new icon, pictures and banner are on the draft). Then Mac 3.2.1 with the two pictures in screenshots/mac (retake the summary one).
 
 ## v2.5: Apple first, part 2
 
