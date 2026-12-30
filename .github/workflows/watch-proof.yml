@@ -1,0 +1,62 @@
+# Throwaway, on the watch-proof branch only: tap through the watch app on a simulator, film it, picture the iPhone app.
+name: watch-proof
+on:
+  push:
+    branches: [watch-proof]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: macos-26-intel
+    continue-on-error: true   # throwaway run: a failure must not email anyone
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the tools without brew, which compiles them on Intel
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o xg.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip && unzip -q xg.zip -d xg
+          echo "$RUNNER_TEMP/xg/xcodegen/bin" >> "$GITHUB_PATH"
+          python3 -m venv ff && ff/bin/pip install -q imageio-ffmpeg
+          mkdir -p bin && ln -s "$(ff/bin/python -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())')" bin/ffmpeg
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Film the watch
+        run: |
+          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1)
+          (cd . && xcodegen --quiet && eval 'true')
+          P=$(ls -d ./*.xcodeproj | head -1)
+          W=$(xcrun simctl list devices available | grep -m1 "Apple Watch Ultra" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$W"; xcrun simctl bootstatus "$W" -b > /dev/null
+          build() { xcodebuild "$@" -project "$P" -scheme WatchTour -destination "id=$W" -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation -skipPackagePluginValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- > "$RUNNER_TEMP/build.log" 2>&1; }
+          build build-for-testing || { grep -E 'error:' "$RUNNER_TEMP/build.log" | sort -u | head -30; tail -5 "$RUNNER_TEMP/build.log"; exit 1; }
+          export TEST_RUNNER_SHOTS=$PWD/shots TEST_RUNNER_APP=echo; mkdir -p "$TEST_RUNNER_SHOTS"
+          xcrun simctl io "$W" recordVideo --codec h264 --force shots/tour.mov & REC=$!
+          sleep 3; START=$(date +%s)
+          code=0; build test-without-building || code=$?
+          kill -INT $REC; wait $REC || true
+          grep -E 'error:|nothing to tap|Executed' "$RUNNER_TEMP/build.log" | sort -u | head -20
+          first=$(ls shots/01-*.png 2>/dev/null | head -1)
+          if [ -n "$first" ]; then
+            skip=$(( $(stat -f %m "$first") - START - 1 )); [ $skip -gt 0 ] || skip=0
+            ffmpeg -loglevel error -ss $skip -i shots/tour.mov -vf "fps=10,scale=300:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" -y shots/tour.gif
+          fi
+          exit $code
+      - name: Picture the iPhone app
+        if: always()
+        run: |
+          export DEVELOPER_DIR=$(ls -d /Applications/Xcode_2*.app | grep -vi beta | sort -V | tail -1)
+          P=$(ls -d ./*.xcodeproj | head -1)
+          S=$(xcodebuild -list -json -project "$P" | python3 -c 'import json,re,sys; s=json.load(sys.stdin)["project"]["schemes"]; print(next(x for x in s if not re.search("(?i)watch|mac|uitests|pro$|widget|share|tour", x)))')
+          I=$(xcrun simctl list devices available | grep -m1 "iPhone 17 Pro Max" | grep -oE "[0-9A-F-]{36}")
+          xcodebuild build -quiet -project "$P" -scheme "$S" -destination "id=$I" -derivedDataPath "$RUNNER_TEMP/ios" -skipMacroValidation -skipPackagePluginValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ios.log" 2>&1 || { grep -E 'error:' "$RUNNER_TEMP/ios.log" | sort -u | head -20; exit 1; }
+          APP=$(ls -d "$RUNNER_TEMP"/ios/Build/Products/Debug-iphonesimulator/*.app | grep -v -- -Runner | head -1)
+          ls -d "$APP"/Watch/*.app
+          for k in CFBundleShortVersionString CFBundleVersion; do h=$(plutil -extract $k raw "$APP/Info.plist"); w=$(plutil -extract $k raw "$APP"/Watch/*.app/Info.plist); echo "$k phone=$h watch=$w"; [ "$h" = "$w" ]; done
+          xcrun simctl boot "$I"; xcrun simctl bootstatus "$I" -b > /dev/null
+          xcrun simctl status_bar "$I" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$I" "$APP"
+          xcrun simctl launch "$I" "$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")"; sleep 40
+          mkdir -p shots; xcrun simctl io "$I" screenshot shots/phone.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: watch, path: shots }

@@ -20,6 +20,21 @@ packages:
     from: "0.9.0"
 
 targets:
+  WatchTour:
+    type: bundle.ui-testing
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources: [watch-tour]
+    dependencies:
+      - target: EchoWatch
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        PRODUCT_BUNDLE_IDENTIFIER: com.jaybulb.watchtour.echo
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: EchoWatch
+    scheme:
+      testTargets: [WatchTour]
   Voxprint-iOS:
     type: application
     platform: iOS
