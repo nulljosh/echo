@@ -1,0 +1,91 @@
+# Takes the raw App Store pictures on Mac, iPhone, iPad and Watch. scripts/store_shots.swift dresses them.
+# By hand, or when this file changes on a pull request.
+name: Store shots
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/shots.yml]
+permissions:
+  contents: read
+concurrency:
+  group: store-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - name: Build
+        run: |
+          xcodebuild build -scheme Voxprint-macOS -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Take the pictures
+        run: |
+          mkdir -p shots
+          cat > "$RUNNER_TEMP/window.swift" <<'S'
+          import CoreGraphics
+          let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+          for w in all where w[kCGWindowOwnerPID as String] as? Int == Int(CommandLine.arguments[1]) && w[kCGWindowLayer as String] as? Int == 0 { print(w[kCGWindowNumber as String]!); break }
+          S
+          swiftc "$RUNNER_TEMP/window.swift" -o "$RUNNER_TEMP/window"
+          exe="$RUNNER_TEMP/dd/Build/Products/Debug/Echo.app/Contents/MacOS/Echo"
+          defaults write -g AppleInterfaceStyle Dark; killall cfprefsd || true
+          shoot() {  # name, then launch flags
+            name=$1; shift
+            "$exe" -ApplePersistenceIgnoreState YES "$@" & pid=$!
+            sleep 10; id=$("$RUNNER_TEMP/window" $pid); [ -n "$id" ] || { echo "::error::$name has no window"; bad=1; }
+            screencapture -x -o -l "$id" "shots/mac-$name.png" || bad=1; kill $pid; wait $pid 2>/dev/null || true
+          }
+          shoot warm -UITEST_FINISHED
+          shoot live -UITEST_RECORDING
+          shoot text -UITEST_FINISHED -UITEST_OPEN_HISTORY
+          shoot summary -UITEST_SUMMARY
+          exit ${bad:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: mac, path: shots, if-no-files-found: ignore }
+
+  phone:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install --quiet xcodegen && xcodegen --quiet
+      - name: Build for iPhone and iPad, with the Watch app inside
+        run: |
+          xcodebuild build -scheme Voxprint-iOS -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" -skipMacroValidation CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+      - name: Take the pictures
+        run: |
+          mkdir -p shots; APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Echo.app"
+          shoot() {  # name, then launch flags
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.echo "$@" > /dev/null
+            sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
+          }
+          for pair in "iphone:^iPhone 1[678] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for
+            device=${pair%%:*}
+            id=$(xcrun simctl list devices available -j | jq -r --arg p "${pair#*:}" '[.devices[][] | select(.name | test($p))] | last | .udid')
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+            xcrun simctl install "$id" "$APP"
+            for look in light dark; do
+              xcrun simctl ui "$id" appearance $look
+              shoot warm -UITEST_FINISHED
+              shoot $look-live -UITEST_RECORDING
+              shoot $look-text -UITEST_FINISHED
+              shoot $look-summary -UITEST_SUMMARY
+              shoot $look-history -UITEST_FINISHED -UITEST_OPEN_HISTORY
+              shoot $look-settings -UITEST_FINISHED -UITEST_OPEN_SETTINGS
+            done
+            xcrun simctl shutdown "$id"
+          done
+          id=$(xcrun simctl list devices available | grep -m1 "Apple Watch Ultra" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+          xcrun simctl install "$id" "$(ls -d "$APP"/Watch/*.app)"
+          xcrun simctl launch "$id" com.nulljosh.echo.watchkitapp > /dev/null; sleep 25   # the first launch is slow
+          xcrun simctl launch --terminate-running-process "$id" com.nulljosh.echo.watchkitapp > /dev/null; sleep 12
+          xcrun simctl io "$id" screenshot shots/watch-record.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: phone, path: shots, if-no-files-found: ignore }
