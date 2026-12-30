@@ -4,7 +4,7 @@ On-device Whisper transcription. iOS 17 + macOS 14, one unified ASC record (6782
 
 ## Frozen forever
 
-Renamed Echo → Voxprint 2026-07-29, Voxprint → Notate 2026-09-21, Notate → Echo 2026-10-20 (back to the first name). The repo, site, display name and in-app strings say Echo. The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice; Apple had refused "Echo" and "Calliope" on 2026-11-01). The store and display names differ on purpose; do not "fix" the store name back. Xcode targets, schemes and the Pages project keep the name Voxprint, renaming them buys nothing. These keep old names on purpose. Renaming any of them orphans existing installs or saved settings:
+Renamed Echo → Voxprint 2026-07-29, Voxprint → Notate 2026-09-21, Notate → Echo 2026-10-20 (back to the first name). The repo, site, display name and in-app strings say Echo. The store name goes to Echo Transcribe on 3.2.1 (Joshua's choice; Apple had refused "Echo" and "Calliope" on 2026-11-01). On 2026-12-30 the live listing said Echo: Offline Transcription, and the name was locked while Mac 3.2.0 was in review. The store and display names differ on purpose; do not "fix" the store name back. Xcode targets, schemes and the Pages project keep the name Voxprint, renaming them buys nothing. These keep old names on purpose. Renaming any of them orphans existing installs or saved settings:
 `com.nulljosh.echo*` bundle IDs, `echo.*` UserDefaults keys, the `echo-models` model folder, `echo-history.json`, and the Notate-era keys `notate.customWords`, `notate.meetingMode`, `notate.startRecording`. The signing profiles are still named "Notate iOS App Store" and "Notate Watch App Store" on Apple's side. notate.jaybulb.com keeps serving the site.
 
 ## Money
@@ -69,6 +69,10 @@ Ship gotchas, all seen for real:
 ## Promo
 
 `launch/echo-promo.mp4` (15 s vertical) is cut from real footage: the `-ECHO_DEMO 1` launch flag plays `Documents/demo.wav` through the live engine in real time, so the screen shows Echo genuinely transcribing the voiceover (Joshua's ElevenLabs v3 clone). Record the Mac app for live scenes (Apple's engine; the simulator only has Whisper and lags). Demo runs never save to history. The music bed is original, synthesized in numpy (the ElevenLabs keys have no music permission). On macOS put `-ApplePersistenceIgnoreState YES` before `-ECHO_DEMO 1`, or the bare YES opens as a document and no window shows.
+
+## Store pictures
+
+`.github/workflows/shots.yml` takes the raw screens (or take them on a local simulator with the same launch flags), `swift scripts/store_shots.swift <raw> screenshots` adds the captions, `python3 scripts/header.py` draws the banner in `brand/header/`. Settings opens slowly in a simulator, so wait 25 seconds or its picture repeats the transcript. Mac pictures need a Retina screen and Echo in front.
 
 ## Landing
 

@@ -55,7 +55,10 @@ struct ContentView: View {
             }
             .task {
                 if CommandLine.arguments.contains("UITEST_PAYWALL") { pro.showingPlans = true } // the App Review image
-                if CommandLine.arguments.contains("-UITEST_OPEN_SETTINGS") { showSettings = true } // store pictures, see shots.yml
+                if CommandLine.arguments.contains("-UITEST_OPEN_SETTINGS") { // store pictures, see shots.yml
+                    try? await Task.sleep(for: .seconds(2)) // a sheet asked for before the first screen is up never opens
+                    showSettings = true
+                }
                 if CommandLine.arguments.contains("-UITEST_OPEN_HISTORY") {
                     showHistory = true
                     #if os(macOS)

@@ -60,8 +60,8 @@ jobs:
           mkdir -p shots; APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Echo.app"
           shoot() {  # name, then launch flags
             name=$1; shift
-            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.echo "$@" > /dev/null
-            sleep 9; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
+            xcrun simctl launch --terminate-running-process "$id" com.nulljosh.echo -whats_new_seen_version 3.2 "$@" > /dev/null
+            sleep 25; xcrun simctl io "$id" screenshot "shots/$device-$name.png" > /dev/null
           }
           for pair in "iphone:^iPhone 1[678] Pro Max$" "ipad:^iPad Pro 13"; do   # the sizes the App Store asks for
             device=${pair%%:*}
@@ -69,6 +69,7 @@ jobs:
             xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
             xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
             xcrun simctl install "$id" "$APP"
+            xcrun simctl ui "$id" content_size extra-extra-large   # the words must read in a small picture
             for look in light dark; do
               xcrun simctl ui "$id" appearance $look
               shoot warm -UITEST_FINISHED

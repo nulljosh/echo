@@ -47,7 +47,7 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `Tests/DictationBridgeTests.swift` | The keyboard handoff: text arrives once, state round-trips, a Darwin signal lands |
 | `Tests/AppleSpeechTests.swift` | Apple first: when it runs, real speech through the live session and the engine, a stop while starting, and files |
 | `UITests/`, `UITests-mac/` | App Store screenshots from mock data (`UITEST_*` launch flags) |
-| `scripts/update_screenshots.sh` | Runs the iPhone screenshot test and copies the set into `screenshots/appstore` |
+| `scripts/store_shots.swift` | Puts the captions on the raw screens and writes the store set into `screenshots/` |
 | `scripts/fetch-tiny-model.sh` | Fetches the bundled models before a Release build |
 | `docs/index.html`, `landing.css`, `landing.js`, `tokens.css` | The landing page at echo.jaybulb.com |
 | `docs/app.html`, `styles.css`, `script.js`, `devices.css` | The web app |

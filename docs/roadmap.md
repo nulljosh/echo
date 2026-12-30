@@ -4,7 +4,10 @@ History lives in git log. This file only holds what is still open. Repo versions
 
 ## Store name
 
-The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice). Apple had refused "Echo" and "Calliope" on 2026-11-01 ("already being used"). The in-app and brand name stays Echo.
+The store name goes to Echo Transcribe on 3.2.1 (Joshua's choice; Apple had refused "Echo" and "Calliope" on 2026-11-01). On 2026-12-30 the live listing said Echo: Offline Transcription, and the name was locked while Mac 3.2.0 was in review. The in-app and brand name stays Echo.
+
+- [ ] When Mac 3.2.0 clears review: `asc apps rename --app 6782604262 --app-info <editable id> --locale en-US --name "Echo Transcribe"`, read it back 3 times.
+- [ ] Build and send iPhone 3.2.1 (new icon, pictures and banner are on the draft). Then Mac 3.2.1 with new Mac pictures, and a Watch picture that says Echo, not Notate.
 
 ## v2.5: Apple first, part 2
 
@@ -25,7 +28,7 @@ The store name is Echo Transcribe, set on the 3.2.0 draft (Joshua's choice). App
 
 ## Store and account (needs Joshua or Apple)
 
-- [ ] App Store video header (new in iOS 27, autoplays at the top of the product page). Target: iPhone 3.2.0, the next version to send (App Store Connect on 2026-12-22: 3.1.0 is live, 3.2.0 is not sent yet; a live version cannot take new media). Still to do: cut launch/echo-promo.mp4 to Apple's preview spec (the spec is not in this repo), attach it to the 3.2.0 version with `asc`, then check the crop on a real iPhone, since the ASC preview is reportedly off.
+- [ ] App Store video header. The still banner is on 3.2.1 (2026-12-30). A video could replace it: cut launch/echo-promo.mp4 to 3840x1646, 5 to 30 seconds.
 
 - [ ] 3.0.0 on iPhone, Watch and Mac, waiting for review (submitted 2026-10-26). Mac 2.0 and iPhone 2.0 are live. If Apple rejects, read the reason in Resolution Center and fix it.
 - [ ] Before the next submission (`PrivacyInfo.xcprivacy` and the review notes in docs/APPSTORE.md are ready): set the privacy answers in App Store Connect per docs/APPSTORE.md, paste in the review notes, and run one real sign up, confirm, sign in, rename and delete with an inbox Joshua owns.
