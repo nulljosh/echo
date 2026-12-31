@@ -26,3 +26,6 @@ BundledModels/
 signing/
 node_modules/
 web/shots/
+
+# local tokens never belong in a public repo
+.env*
