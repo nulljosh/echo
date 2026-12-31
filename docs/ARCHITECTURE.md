@@ -51,8 +51,10 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `scripts/fetch-tiny-model.sh` | Fetches the bundled models before a Release build |
 | `docs/index.html`, `landing.css`, `landing.js`, `tokens.css` | The landing page at echo.jaybulb.com |
 | `docs/app.html`, `styles.css`, `script.js`, `devices.css` | The web app |
-| `docs/transcribe-audio.html` and three more, `guide.css`, `tool.js` | Guide pages: each answers one search, with the transcriber in it |
+| `docs/transcribe-audio.html` and four more, `guide.css`, `tool.js` | Guide pages: each answers one search, with the transcriber in it |
 | `docs/transcribe.js`, `transcribe-worker.js`, `transcript.js` | Whisper in the browser, for the guides and the web app. Tested by `web/` in CI (`web.yml`) |
+| `docs/hide-names.html`, `hide-names.js`, `names.js` | Hide Names: swaps the names in a pasted transcript for stand-ins and writes the key. No model, no network. `names.js` is the logic, tested by `web/names.test.mjs` |
+| `web/pages.test.mjs` | Holds what the research pages say against the code: the ethics-form paragraph, the cautions, the links |
 | `docs/brand.html`, `brand/` | Brand kit and design system |
 | `docs/privacy.html` | Privacy policy |
 | `docs/account.html` | Where confirm and reset emails land; sets the new password |

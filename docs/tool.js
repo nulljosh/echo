@@ -39,7 +39,8 @@ tool.innerHTML = `
       ${Object.entries(FORMATS).map(([k, [label]]) => `<button type="button" data-show="${k}">${label}</button>`).join('')}</div>
     <textarea aria-label="Transcript" spellcheck="false" rows="10"></textarea>
     <div class="cta"><button class="btn btn-solid" type="button" data-do="save">Download</button>
-      <button class="btn btn-ghost" type="button" data-do="copy">Copy</button></div>
+      <button class="btn btn-ghost" type="button" data-do="copy">Copy</button>
+      ${'names' in tool.dataset ? '<a class="btn btn-ghost" href="/hide-names" target="_blank" rel="opener">Hide names</a>' : ''}</div>
   </div>`;
 
 const $ = (s) => tool.querySelector(s);
@@ -120,3 +121,21 @@ tool.addEventListener('click', async ({ target }) => {
   }
 });
 pick(show);
+
+// On the interview page, "Hide names" opens /hide-names in a new tab, and that tab asks this one for the text. It goes
+// from one tab to the other inside this browser, only to a page of this site, and nowhere else.
+if ('names' in tool.dataset) {
+  addEventListener('message', (e) => {
+    if (e.origin === location.origin && e.data === 'echo: transcript?' && !running && !out.hidden) e.source?.postMessage({ transcript: area.value, name }, location.origin);
+  });
+}
+
+// A paragraph written to be pasted somewhere else, like the wording for an ethics form, gets a Copy button.
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  const words = button.textContent;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent.trim());
+    button.textContent = 'Copied'; setTimeout(() => { button.textContent = words; }, 1500);
+  });
+});
