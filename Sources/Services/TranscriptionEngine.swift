@@ -133,15 +133,15 @@ class TranscriptionEngine: ObservableObject {
         if args.contains("UITEST_RECORDING") {
             entries = Self.sampleEntries
             isRecording = true
-            transcribedText = "the quick brown fox jumps over the lazy dog and keeps talking while the model listens in real time"
+            transcribedText = Self.sampleRecording
             return
         }
         if args.contains("UITEST_FINISHED") || args.contains("UITEST_SUMMARY") {
             entries = Self.sampleEntries // the Mac sidebar shows history next to the transcript
-            transcribedText = "You: Can we move the launch to Thursday so design has one more day?\nThem: Thursday works. I'll tell the store team and update the plan tonight.\nYou: Great. I'll send the final screenshots by Wednesday noon."
+            transcribedText = Self.sampleMeeting
             if args.contains("UITEST_SUMMARY") {
-                summary = TranscriptSummary(summary: "The launch moves to Thursday to give design one more day. The store team will be told tonight.",
-                                            actionItems: ["Them: tell the store team and update the plan tonight", "You: send the final screenshots by Wednesday noon"])
+                summary = TranscriptSummary(summary: "The launch moves to Thursday so design gets one more day. Doors open at six, with music from seven and a quiet first hour.",
+                                            actionItems: ["Tell the store team tonight", "Send the final photos by Wednesday noon", "Book the band for seven"])
             }
             return
         }
@@ -160,10 +160,18 @@ class TranscriptionEngine: ObservableObject {
         }
     }
 
-    /// Mock history for App Store screenshots.
+    /// Mock words for App Store screenshots. Only the Mac labels who spoke, so the phone shows one voice.
+    static let sampleRecording = "Okay, idea for the opening scene. It's five in the morning and the whole street is asleep except for the bakery. You hear the radio before you see anyone. She's singing along, badly, with flour up to her elbows.\n\nThen the phone rings. Nobody ever calls the bakery at five in the morning. She lets it ring twice, wipes her hands, and when she finally picks up, the voice on the other end says her name"
+    #if os(macOS)
+    static let sampleMeeting = "You: Can we move the launch to Thursday so design has one more day?\nThem: Thursday works. I'll tell the store team tonight and update the plan.\nYou: Great. I'll send the final photos by Wednesday noon.\nThem: Perfect. Doors at six, then?\nYou: Doors at six, music from seven. I'll book the band today.\nThem: Love it. Let's keep the first hour quiet so people can talk."
+    #else
+    static let sampleMeeting = "Notes from the walk-through. We're moving the launch to Thursday so design gets one more day.\n\nThe store team hears about it tonight, and I'll send the final photos by Wednesday noon.\n\nDoors open at six, music from seven. Book the band today, and keep the first hour quiet so people can talk."
+    #endif
     static let sampleEntries = [
-        TranscriptionEntry(text: "You: Can we move the launch to Thursday so design has one more day? Them: Thursday works.", duration: 754, model: "small"),
-        TranscriptionEntry(text: "Ideas for the onboarding: one screen, record button first, no account.", duration: 48, model: "small"),
+        TranscriptionEntry(text: "We're moving the launch to Thursday so design gets one more day. Doors open at six, music from seven.", duration: 754, model: "small"),
+        TranscriptionEntry(text: "Opening scene. It's five in the morning and the whole street is asleep except for the bakery.", duration: 96, model: "small"),
+        TranscriptionEntry(text: "Grandma's bread: four cups of flour, warm water, a spoon of honey, and don't rush the second rise.", duration: 212, model: "small"),
+        TranscriptionEntry(text: "Lecture nine. Tides are higher when the sun and the moon pull in the same line.", duration: 3127, model: "small"),
         TranscriptionEntry(text: "Pick up oat milk, call the dentist back, book the flight for Friday.", duration: 12, model: "small")
     ]
 

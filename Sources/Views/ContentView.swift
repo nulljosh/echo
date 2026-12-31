@@ -75,6 +75,16 @@ struct ContentView: View {
             }
             .task {
                 if CommandLine.arguments.contains("UITEST_PAYWALL") { pro.showingPlans = true } // the App Review image
+                if CommandLine.arguments.contains("-UITEST_OPEN_SETTINGS") { // store pictures, see shots.yml
+                    try? await Task.sleep(for: .seconds(2)) // a sheet asked for before the first screen is up never opens
+                    showSettings = true
+                }
+                if CommandLine.arguments.contains("-UITEST_OPEN_HISTORY") {
+                    showHistory = true
+                    #if os(macOS)
+                    columns = .all
+                    #endif
+                }
                 #if os(iOS)
                 WatchBridge.shared.engine = engine
                 // A dictation the app never finished (it was killed while listening) must not leave the keyboard stuck.

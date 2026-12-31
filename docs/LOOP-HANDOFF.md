@@ -9,7 +9,7 @@ Rules for every tick:
 - No App Store submission without Joshua's yes.
 - Build only what the roadmap holds. New ideas go to Joshua as one line, not into code.
 - Docs stay 100%: every source file and doc has a row in docs/ARCHITECTURE.md, numbers are measured, never remembered.
-- Any UI change: rerun `bash scripts/update_screenshots.sh`, look at the shots, commit them.
+- Any UI change: retake the store pictures (CLAUDE.md, "Store pictures"), look at them, commit them.
 - Stop rule: read the usage hook every tick. At about 88% weekly, run /checkpoint, stop the loop, send one line.
 
 ## Where things stand

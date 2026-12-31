@@ -7,10 +7,10 @@ Say it once. It comes back written down, on your iPhone, Mac or Watch. Nothing l
 [echo.jaybulb.com](https://echo.jaybulb.com) · [App Store](https://apps.apple.com/app/id6782604262) · formerly Notate
 
 <p align="center">
-  <img src="screenshots/appstore/1-finished-transcript.png" width="180">
-  <img src="screenshots/appstore/5-live-recording.png" width="180">
-  <img src="screenshots/appstore/2-history.png" width="180">
-  <img src="screenshots/appstore/4-settings.png" width="180">
+  <img src="screenshots/appstore/1-live.png" width="180">
+  <img src="screenshots/appstore/2-text.png" width="180">
+  <img src="screenshots/appstore/3-history.png" width="180">
+  <img src="screenshots/appstore/4-summary.png" width="180">
 </p>
 
 ## What it does
