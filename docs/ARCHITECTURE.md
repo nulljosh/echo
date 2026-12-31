@@ -13,38 +13,43 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 | `Sources/iOS/WhatsNewSheet.swift` | One-time What's New sheet per version |
 | `Sources/macOS/VoxprintApp.swift` | Mac entry, theme, 800 by 560 minimum window |
 | `Sources/macOS/voxprint-mac.entitlements` | Sandbox: microphone, user-selected files, network for the large model |
-| `Sources/Models/TranscriptionEntry.swift` | Codable entry: text, date, duration, model, summary, timed lines |
-| `Sources/Services/TranscriptionEngine.swift` | The engine's state, settings, history and saving |
+| `Sources/Models/TranscriptionEntry.swift` | Codable entry: text, date, duration, model, summary, timed lines, rough notes and an optional title |
+| `Sources/Services/TranscriptionEngine.swift` | The engine's state, settings, history and saving, and which history entry is on screen |
 | `Sources/Services/TranscriptionEngine+Models.swift` | Loading, upgrading, healing and caching Whisper models |
 | `Sources/Services/TranscriptionEngine+Live.swift` | Recording: mic and meeting capture, 2 second batches, You and Them, decoding options |
 | `Sources/Services/TranscriptionEngine+Apple.swift` | Apple first: when it runs, the live session, the early-stop path |
-| `Sources/Services/TranscriptionEngine+Files.swift` | Files, clean up, summary, copy and delete |
+| `Sources/Services/TranscriptionEngine+Files.swift` | Files, clean up, summary, copy, and History's open, rename and delete |
 | `Sources/Services/AudioCapture.swift` | AVAudioEngine tap, 16 kHz mono Float32, level for the waveform |
 | `Sources/Services/SystemAudioCapture.swift` | Mac meeting mode: what the Mac plays, through ScreenCaptureKit |
 | `Sources/Services/DictationBridge.swift` | The keyboard handoff: state and finished text in a shared Keychain group, Darwin signals for stop and text ready |
 | `Sources/Services/Keychain.swift` | Small Keychain strings: the account refresh token, and the shared group for the keyboard |
 | `Sources/Services/AppleSpeech.swift` | Apple SpeechAnalyzer on iOS 26 and macOS 26: installs the language model, live sessions and files |
 | `Sources/Services/Cleanup.swift` | Apple Foundation Models: clean up and summary, on device |
-| `Sources/Services/Exporter.swift` | Text, Markdown and SRT export |
+| `Sources/Services/Exporter.swift` | Text, Markdown, SRT and Word export, and the name the file is saved under |
+| `Sources/Services/HiddenNames.swift` | Hide Names: finds people, places, organizations, phone numbers and emails on the device and swaps in stand-ins. It can miss names |
+| `Sources/Services/HiddenNamesDraft.swift` | What the Hide Names screen holds: the two lists, a name added by hand, the preview, the export and the key |
 | `Sources/Services/Intents.swift` | Shortcuts and the Action button: start recording, transcribe audio |
 | `Sources/Services/Account.swift` | The optional account on jaybulb-api: sign up, sign in, reset, rename, delete; refresh token in the Keychain |
 | `Sources/Services/SpeechManager.swift` | Reads a transcript aloud with the chosen system voice |
 | `Sources/Views/ContentView.swift` | The screen: transcript, record, the bottom bar (Settings, Meeting on Mac, Share, More), History, Mac drop, the `-ECHO_DEMO` promo hook |
 | `Sources/Views/TranscriptionView.swift` | Transcript, live word with its pop, errors, unusual language badge |
 | `Sources/Views/RecordButton.swift` | Record button and the Liquid Glass helpers |
-| `Sources/Views/HistoryView.swift` | History with native search, swipe and context menu |
+| `Sources/Views/HistoryView.swift` | History with native search, swipe and context menu, and Open and Rename on each entry |
 | `Sources/Views/SettingsView.swift` | One Form: appearance, voice, language, custom words, model |
 | `Sources/Views/AccountView.swift` | Settings > Account: sign in or create, forgot password, profile, sign out, delete |
 | `Sources/Views/SummaryView.swift` | Summary and action items sheet |
+| `Sources/Views/HideNamesView.swift` | Hide Names (Pro, from More): a switch and a stand-in for each name, the unsure list, the preview, export, and the key kept apart |
 | `Sources/Views/WaveformBarsView.swift` | Five bars driven by the mic level |
 | `Sources/Views/EchoFont.swift` | `Font.echo`, the system font |
 | `Keyboard/` | The Echo keyboard: a dictate key that opens Echo to record, plus space, delete, return and globe. Never touches the mic |
 | `watchos/` | Standalone Watch recorder: record, history, playback, send to iPhone |
 | `Tests/ModelRecoveryTests.swift` | The QA gate: corrupt model heals, fallback works, custom words, real speech |
-| `Tests/TranscriptionEntryTests.swift` | Entry formatting |
+| `Tests/TranscriptionEntryTests.swift` | Entry formatting, titles, and history saved by older versions still decoding |
+| `Tests/HistoryTests.swift` | History: an entry opens back onto the screen as itself and never twice, nothing opens over work in progress, rename, and a file's lines take no speaker from the last meeting |
 | `Tests/BenchmarkTests.swift` | Opt-in benchmark of every engine (load, speed, word error rate) and the WER check |
 | `Tests/AccountTests.swift` | Account errors read as plain sentences |
 | `Tests/DictationBridgeTests.swift` | The keyboard handoff: text arrives once, state round-trips, a Darwin signal lands |
+| `Tests/HiddenNamesTests.swift`, `Tests/HiddenNamesDraftTests.swift` | Hide Names: one stand-in per person, whole words only, every part of an export, and the screen's lists, added names, preview and key |
 | `Tests/AppleSpeechTests.swift` | Apple first: when it runs, real speech through the live session and the engine, a stop while starting, and files |
 | `UITests/`, `UITests-mac/` | App Store screenshots from mock data (`UITEST_*` launch flags) |
 | `scripts/update_screenshots.sh` | Runs the iPhone screenshot test and copies the set into `screenshots/appstore` |
@@ -77,7 +82,7 @@ You tap record. `AudioCapture` hands 16 kHz mono audio to `TranscriptionEngine`,
 
 - `Documents/echo-history.json`: every transcript, no cap.
 - `Application Support/echo-models/`: a downloaded large model, kept where iOS cannot purge it.
-- UserDefaults: settings, including the chosen model and language (`echo.selectedModel`, `echo.selectedLanguage`). The keys keep their old `echo.*` and `notate.*` names on purpose. Under XCTest the engine writes to the `echo-tests` suite instead, so tests never touch the real app's settings.
+- UserDefaults: settings, including the chosen model and language (`echo.selectedModel`, `echo.selectedLanguage`). The keys keep their old `echo.*` and `notate.*` names on purpose. Under XCTest the engine writes to the `echo-tests` suite instead, and keeps history in a file in the temp folder, so tests never touch the real app's settings or transcripts.
 
 ## Gotchas
 

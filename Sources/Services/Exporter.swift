@@ -23,6 +23,24 @@ enum Exporter {
         format == .word ? docx(entry) : Data(render(entry, as: format).utf8)
     }
 
+    /// The name the save panel starts with: the transcript's title when it has one, else "Echo" and the day it was made.
+    static func fileName(_ entry: TranscriptionEntry, as format: Format) -> String {
+        let titled = safeName(entry.title ?? "")
+        let dated = safeName("Echo " + entry.date.formatted(date: .abbreviated, time: .omitted))
+        return (titled.isEmpty ? dated : titled) + "." + format.fileExtension
+    }
+
+    /// Words as a file name that also survives a trip to Windows or a shared drive: none of / \ : * ? " < > |, no line
+    /// breaks, no dot in front (that hides the file), and short enough to save.
+    static func safeName(_ words: String) -> String {
+        let banned = CharacterSet(charactersIn: "/\\:*?\"<>|").union(.newlines).union(.controlCharacters)
+        let spaced = words.components(separatedBy: banned).joined(separator: " ")
+        var name = spaced.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        name = name.trimmingCharacters(in: CharacterSet(charactersIn: ". "))
+        while name.utf8.count > 200 { name.removeLast() } // a file name holds 255 bytes, the extension included
+        return name.trimmingCharacters(in: .whitespaces)
+    }
+
     /// A minimal Word document: title, summary, action items, then the transcript with bold speaker names.
     static func docx(_ entry: TranscriptionEntry) -> Data {
         func esc(_ s: some StringProtocol) -> String {

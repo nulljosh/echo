@@ -126,6 +126,10 @@ extension TranscriptionEngine {
 
     func stopRecording() async {
         isRecording = false
+        // Until the last words are in and saved, nothing from History may take the screen: the entry made below
+        // is whatever the screen says by then.
+        finishing += 1
+        defer { finishing -= 1 }
         audioLevel = 0
         let live = recordingTask
         recordingTask = nil
@@ -255,9 +259,19 @@ extension TranscriptionEngine {
     }
 
     /// Segments as timed lines in recording time (`offset` = seconds dropped before the buffer), for subtitles.
+    /// In a meeting each line is labelled You or Them from the loudness frames.
     func timedLines(_ segments: [TranscriptionSegment], offset: Double) -> [TimedLine] {
-        let frames = bufferLock.withLock { speakerFrames }
-        return segments.compactMap { seg in
+        timedLines(segments, offset: offset, frames: bufferLock.withLock { speakerFrames })
+    }
+
+    /// A file's timed lines. A file has no You and Them. The loudness frames still held from the last Mac meeting are
+    /// not the file's, and read against them the file's first lines used to come out labelled.
+    func fileLines(_ segments: [TranscriptionSegment]) -> [TimedLine] {
+        timedLines(segments, offset: 0, frames: [])
+    }
+
+    private func timedLines(_ segments: [TranscriptionSegment], offset: Double, frames: [(mic: Float, system: Float)]) -> [TimedLine] {
+        segments.compactMap { seg in
             let words = Glossary.apply(Self.clean(seg.text), words: customWords)
             guard !words.isEmpty else { return nil }
             return TimedLine(start: offset + Double(seg.start), end: offset + Double(seg.end), text: words, speaker: Self.speaker(for: seg, in: frames))

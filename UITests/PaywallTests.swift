@@ -49,6 +49,21 @@ final class PaywallTests: XCTestCase {
         picture("expired")
     }
 
+    /// Hide Names on the made-up interview, for a picture of both halves: the names with their switches, then the
+    /// preview with the stand-ins in. The screen has to say that Echo can miss names.
+    func testHideNamesScreen() {
+        launch(["UITEST_HIDE_NAMES"])
+        let screen = waitFor("Echo can miss names. Read the result before you share it.")
+        XCTAssertTrue(screen.contains("Export"), "Export missing from: \(screen)")
+        sleep(5)   // the search takes a moment
+        picture("hide-names")
+        let preview = app.buttons["Preview"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 60), "no Preview tab")
+        preview.tap()
+        sleep(3)
+        picture("hide-names-preview")
+    }
+
     private func openSettings() {
         launch(["UITEST_FINISHED"])
         let settings = app.buttons["settings-button"]
