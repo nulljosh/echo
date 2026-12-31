@@ -1,4 +1,5 @@
 import AVFoundation
+import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -9,6 +10,7 @@ struct ContentView: View {
     @StateObject private var speech = SpeechManager()
     @StateObject private var account = Account()
     @ObservedObject private var pro = EchoPro.shared
+    @Environment(\.requestReview) private var requestReview
     @State private var showHistory = false
     @State private var showSettings = false
     @State private var showFilePicker = false
@@ -18,6 +20,24 @@ struct ContentView: View {
     #if os(macOS)
     @State private var columns: NavigationSplitViewVisibility = .detailOnly // History starts tucked away; the toolbar button opens it
     #endif
+
+    /// Third finished transcript in this version: let the result be read, then show Apple's rating sheet.
+    private func askForRatingIfEarned() {
+        let settings = TranscriptionEngine.settings
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        guard RatingPrompt.shouldAsk(
+            transcripts: RatingPrompt.transcripts(in: engine.entries),
+            askedVersion: settings.string(forKey: RatingPrompt.askedKey),
+            version: version
+        ) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            // not over a new recording, a sheet or the plans
+            guard !engine.isRecording, !engine.isTranscribing, !showSettings, !pro.showingPlans, engine.summary == nil else { return }
+            settings.set(version, forKey: RatingPrompt.askedKey)
+            requestReview()
+        }
+    }
 
     var body: some View {
         layout
@@ -72,6 +92,10 @@ struct ContentView: View {
                     try? await Task.sleep(for: .seconds(1.5))
                     await engine.runDemo(docs.appendingPathComponent("demo.wav"))
                 }
+            }
+            .onChange(of: engine.entries.count) { before, now in
+                guard now > before else { return } // a new transcript, not a deleted one
+                askForRatingIfEarned()
             }
             .onReceive(NotificationCenter.default.publisher(for: IntentInbox.startRecording)) { _ in
                 if IntentInbox.takePendingStart(), !engine.isRecording { engine.startRecording() }
